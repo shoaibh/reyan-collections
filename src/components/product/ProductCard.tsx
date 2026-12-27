@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
     <div className="group relative">
       <Link href={`/p/${product.slug}`} className="block h-full rounded-card">
         <article data-testid="product-card" className="glass-lite flex h-full flex-col rounded-card p-2 md:p-3">
-          <div className="relative isolate aspect-square overflow-hidden rounded-[20px] bg-linear-to-b from-white to-base">
+          <div className="relative isolate aspect-square overflow-hidden rounded-[20px] bg-linear-to-b from-white to-page">
             {image && (
               // multiply lets a photo's white background take the tone behind it
               <Image

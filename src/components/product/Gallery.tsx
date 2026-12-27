@@ -10,7 +10,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   const strip = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
-  if (images.length === 0) return <div className="aspect-square rounded-card bg-linear-to-b from-white to-base shadow-glass" />
+  if (images.length === 0) return <div className="aspect-square rounded-card bg-linear-to-b from-white to-page shadow-glass" />
 
   const goTo = (index: number) => {
     const el = strip.current
