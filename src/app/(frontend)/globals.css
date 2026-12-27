@@ -1,34 +1,69 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-butter: #fff6da;
-  --color-ink: #1e1b4b;
-  --color-tomato: #ff5a36;
-  --color-tomato-deep: #e8441f;
-  --color-cobalt: #2d5bff;
-  --color-mint: #3ccb9a;
-  --color-pink: #ff9ec7;
-  --color-sun: #ffd23f;
-  --color-soft: #3d3a66;
-  --color-softer: #5b5885;
+  --color-page: #f3f6ff;
+  --color-ink: #12132b;
+  --color-soft: #3f4160;
+  --color-softer: #5a5d7d;
+  --color-line: #d5dbf0;
+  --color-field: #7d82a3; /* input borders: 3:1 on white */
+  --color-danger: #c22a10;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  /* Replaced on <ThemeRoot> while a festival is active */
+  --color-accent: #12132b;
+  --color-on-accent: #ffffff;
+  --color-base: #eaf0ff;
+  --color-glow-a: #ff6a4d;
+  --color-glow-b: #ffd23f;
+  --color-on-hero: #12132b;
 
-  --shadow-pop-sm: 3px 3px 0 var(--color-ink);
-  --shadow-pop: 5px 5px 0 var(--color-ink);
-  --shadow-pop-lg: 8px 8px 0 var(--color-ink);
+  /* Category tones, chosen in the admin */
+  --color-cobalt: #a8c0ff;
+  --color-tomato: #ffb09e;
+  --color-mint: #9ff0d5;
+  --color-sun: #ffe08c;
+  --color-pink: #ffb3dc;
+
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), var(--font-outfit), ui-sans-serif, sans-serif;
+
+  --radius-card: 26px;
+  --shadow-glass: 0 14px 34px rgb(59 63 154 / 0.14);
+  --shadow-lift: 0 20px 44px rgb(59 63 154 / 0.22);
+
+  --animate-drift: drift 14s ease-in-out infinite;
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 1.2, 0.35, 1) both;
+
+  @keyframes drift {
+    50% {
+      transform: translate3d(12%, 10%, 0) scale(1.18);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translate3d(0, -12px, 0) rotate(1.5deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translate3d(0, 40px, 0);
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
   body {
-    background: var(--color-butter);
+    background: var(--color-page);
     color: var(--color-ink);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cobalt);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -41,4 +76,38 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Soft page colour. Plain gradients: nothing here is blurred or repainted while scrolling. */
+@utility page-glow {
+  background-image:
+    radial-gradient(60rem 28rem at 0% 18%, color-mix(in srgb, var(--color-glow-a) 26%, transparent), transparent 70%),
+    radial-gradient(60rem 32rem at 100% 48%, color-mix(in srgb, #a8c5ff 55%, transparent), transparent 70%),
+    radial-gradient(60rem 30rem at 0% 82%, color-mix(in srgb, var(--color-glow-b) 26%, transparent), transparent 70%);
+}
+
+/* Real frosted glass. Hero price card only: backdrop blur is redrawn on every frame that moves behind it. */
+@utility glass {
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.88), rgb(255 255 255 / 0.62));
+  border: 1.5px solid #fff;
+  box-shadow: var(--shadow-glass);
+  color: var(--color-ink);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+/* The same look without the blur, for every other surface. */
+@utility glass-lite {
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.74));
+  border: 1.5px solid #fff;
+  box-shadow: var(--shadow-glass);
+  color: var(--color-ink);
+}
+
+html[data-lite] .glass {
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: none;
+}
+html[data-lite] .animate-drift,
+html[data-lite] .animate-float {
+  animation: none;
 }

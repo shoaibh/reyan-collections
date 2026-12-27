@@ -1,8 +1,15 @@
-import { Bricolage_Grotesque } from 'next/font/google'
+import { Outfit, Syne } from 'next/font/google'
 
-export const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
+export const outfit = Outfit({
+  subsets: ['latin', 'latin-ext'],
   weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-bricolage',
+  variable: '--font-outfit',
+  display: 'swap',
+})
+
+export const syne = Syne({
+  subsets: ['latin'],
+  weight: ['800'],
+  variable: '--font-syne',
   display: 'swap',
 })
