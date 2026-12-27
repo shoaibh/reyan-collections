@@ -11,7 +11,7 @@ import { failPayment, succeedPayment } from './actions'
 
 export const metadata: Metadata = { title: 'Test payment', robots: { index: false, follow: false } }
 
-const button = 'w-full rounded-2xl border-[3px] border-ink px-6 py-3.5 text-center text-[19px] font-extrabold'
+const button = 'min-h-12 w-full rounded-2xl px-6 py-3.5 text-center text-lg font-bold transition-transform hover:-translate-y-0.5 active:scale-[0.98]'
 
 /** Stands in for Razorpay Checkout while RAZORPAY_MODE is mock. Not reachable in live mode. */
 export default async function MockPayPage({ searchParams }: { searchParams: Promise<{ order?: string | string[] }> }) {
@@ -33,22 +33,22 @@ export default async function MockPayPage({ searchParams }: { searchParams: Prom
   if (order.status !== 'pending_payment') redirect(orderUrl(order.orderNumber, order.accessToken))
 
   return (
-    <div className="mx-auto min-h-screen max-w-[480px] px-[22px] pt-[34px] pb-10">
-      <div className="rounded-2xl border-[3px] border-ink bg-white p-6 shadow-[5px_5px_0_var(--color-ink)]">
-        <h1 className="text-[27px] font-extrabold tracking-[-0.035em]">Test payment</h1>
+    <div className="mx-auto min-h-screen max-w-[480px] px-4 pt-[34px] pb-10">
+      <div className="glass-lite rounded-card p-6">
+        <h1 className="text-2xl font-display font-extrabold tracking-[-0.03em] break-words">Test payment</h1>
         <p className="mt-2 text-[15px]">This is a test payment page. No money moves.</p>
         <p className="mt-4 text-[17px] font-extrabold">Order {order.orderNumber}</p>
         <p className="text-[17px] font-extrabold">{formatINR(order.total ?? 0)}</p>
         <div className="mt-6 flex flex-col gap-3">
           <form action={succeedPayment}>
             <input type="hidden" name="razorpayOrderId" value={razorpayOrderId} />
-            <button type="submit" className={`${button} bg-cobalt text-white shadow-[4px_4px_0_var(--color-ink)]`}>
+            <button type="submit" className={`${button} bg-accent text-on-accent`}>
               Succeed
             </button>
           </form>
           <form action={failPayment}>
             <input type="hidden" name="razorpayOrderId" value={razorpayOrderId} />
-            <button type="submit" className={`${button} bg-white text-tomato-deep shadow-[4px_4px_0_var(--color-ink)]`}>
+            <button type="submit" className={`${button} border border-field bg-white text-danger`}>
               Fail
             </button>
           </form>

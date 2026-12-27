@@ -26,12 +26,12 @@ export function PayAgainButton({ payment }: { payment: CustomerPaymentLaunch }) 
         type="button"
         onClick={pay}
         disabled={busy}
-        className="w-full rounded-2xl border-[3px] border-ink bg-cobalt px-6 py-3.5 text-center text-[19px] font-extrabold text-white shadow-[4px_4px_0_var(--color-ink)] disabled:opacity-60"
+        className="w-full min-h-12 rounded-2xl bg-accent px-6 py-3.5 text-center text-lg font-bold text-on-accent transition-transform hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100"
       >
         Complete payment
       </button>
       {error ? (
-        <p role="alert" className="mt-2 text-[15px] font-bold text-tomato-deep">
+        <p role="alert" className="mt-2 text-[15px] font-bold text-danger">
           {error}
         </p>
       ) : null}

@@ -8,8 +8,8 @@ import { CartLineItem, effectiveQty } from '@/components/cart/CartLineItem'
 import { lineKey, useCartLines } from '@/components/cart/useCartLines'
 import { formatINR } from '@/lib/format'
 
-const base = 'rounded-2xl border-[3px] border-ink px-6 py-3.5 text-center text-[19px] font-extrabold'
-const primary = `${base} bg-cobalt text-white shadow-[4px_4px_0_var(--color-ink)]`
+const base = 'min-h-12 rounded-2xl px-6 py-3.5 text-center text-lg font-bold'
+const primary = `${base} bg-accent text-on-accent transition-transform hover:-translate-y-0.5 active:scale-[0.98]`
 
 /** The cart body shared by the drawer and the /cart page. */
 export function CartContents({ active, onNavigate }: { active: boolean; onNavigate?: () => void }) {
@@ -23,7 +23,7 @@ export function CartContents({ active, onNavigate }: { active: boolean; onNaviga
         <Link
           href="/shop"
           onClick={onNavigate}
-          className="rounded-2xl border-[3px] border-ink bg-sun px-5 py-3 text-lg font-extrabold text-ink shadow-[4px_4px_0_var(--color-ink)]"
+          className="min-h-12 rounded-2xl bg-accent px-6 py-3.5 text-center text-lg font-bold text-on-accent transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
         >
           Shop all products
         </Link>
@@ -52,7 +52,7 @@ export function CartContents({ active, onNavigate }: { active: boolean; onNaviga
   const purchasable = rows.reduce((sum, r) => sum + r.qty, 0)
 
   return (
-    <div className="flex flex-col gap-4 p-5">
+    <div className="flex grow flex-col gap-4 p-5">
       <ul className="flex flex-col gap-3">
         {rows.map(({ line, data }) =>
           data ? (
@@ -69,22 +69,25 @@ export function CartContents({ active, onNavigate }: { active: boolean; onNaviga
           ) : null,
         )}
       </ul>
-      <div className="flex flex-col gap-1 border-t-[3px] border-ink pt-4">
-        <p className="flex items-baseline justify-between text-xl font-extrabold">
-          <span>Subtotal</span>
-          <span data-testid="cart-subtotal">{formatINR(subtotal)}</span>
-        </p>
-        <p className="text-sm text-softer">Prices include GST · Shipping calculated at checkout</p>
+      {/* Sticky so Checkout stays in reach under a long cart */}
+      <div className="sticky bottom-0 z-[45] -mx-5 mt-auto -mb-5 flex flex-col gap-4 rounded-b-card border-t border-line bg-white px-5 pt-4 pb-5">
+        <div className="flex flex-col gap-1">
+          <p className="flex items-baseline justify-between text-xl font-extrabold">
+            <span>Subtotal</span>
+            <span data-testid="cart-subtotal">{formatINR(subtotal)}</span>
+          </p>
+          <p className="text-sm text-softer">Prices include GST · Shipping calculated at checkout</p>
+        </div>
+        {purchasable > 0 ? (
+          <Link href="/checkout" onClick={onNavigate} className={primary}>
+            Checkout
+          </Link>
+        ) : (
+          <span aria-disabled="true" className={`${base} border border-field bg-white text-soft`}>
+            Checkout
+          </span>
+        )}
       </div>
-      {purchasable > 0 ? (
-        <Link href="/checkout" onClick={onNavigate} className={primary}>
-          Checkout
-        </Link>
-      ) : (
-        <span aria-disabled="true" className={`${base} bg-white text-soft`}>
-          Checkout
-        </span>
-      )}
     </div>
   )
 }

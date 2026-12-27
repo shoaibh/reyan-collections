@@ -36,8 +36,8 @@ export default async function CmsPage({ params }: { params: Params }) {
   if (!page) notFound()
 
   return (
-    <article className="px-[18px] pt-6 pb-4 md:px-12 md:pt-10">
-      <h1 className="mb-6 text-[32px] leading-[1.05] font-extrabold tracking-[-0.03em] md:text-[44px]">{page.title}</h1>
+    <article className="mx-auto max-w-[800px] px-4 pt-6 pb-4 md:px-12 md:pt-10">
+      <h1 className="mb-6 text-[26px] leading-[1.15] font-display font-extrabold tracking-[-0.03em] break-words md:text-4xl">{page.title}</h1>
       <RichText data={page.content} />
     </article>
   )

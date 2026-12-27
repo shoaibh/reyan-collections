@@ -16,8 +16,8 @@ export default async function CheckoutPage() {
   const { prepaidDiscount } = await loadCommerceSettings(await getClient())
 
   return (
-    <section className="mx-auto max-w-[640px] px-[18px] py-6 md:py-10">
-      <h1 className="text-3xl font-extrabold md:text-4xl">Checkout</h1>
+    <section className="mx-auto max-w-[640px] px-4 py-6 md:py-10 lg:max-w-[1040px]">
+      <h1 className="text-[26px] font-display font-extrabold tracking-[-0.03em] break-words md:text-4xl">Checkout</h1>
       <CheckoutForm turnstile={turnstile} prepaidDiscount={prepaidDiscount} />
     </section>
   )

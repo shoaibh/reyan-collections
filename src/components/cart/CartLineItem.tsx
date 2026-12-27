@@ -35,7 +35,7 @@ export function CartLineItem({
       type="button"
       onClick={onRemove}
       aria-label={`Remove ${label}`}
-      className="self-start rounded-lg border-2 border-ink bg-white px-3 py-1.5 text-sm font-bold text-ink"
+      className="self-start min-h-11 rounded-xl border border-field bg-white text-ink font-bold px-4 text-sm"
     >
       Remove
     </button>
@@ -43,7 +43,7 @@ export function CartLineItem({
 
   if (!info.available || info.title === null || info.price === null) {
     return (
-      <li className="flex items-center justify-between gap-3 rounded-2xl border-[3px] border-dashed border-ink bg-white p-3">
+      <li className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-field bg-white/70 p-3">
         <p className="font-bold text-softer">No longer available</p>
         {remove('unavailable item')}
       </li>
@@ -56,7 +56,7 @@ export function CartLineItem({
   const message = notice ?? (qty > shown ? clampNotice(qty, info.stock, maxPerOrder) : null)
 
   return (
-    <li className="flex flex-col gap-2 rounded-2xl border-[3px] border-ink bg-white p-3">
+    <li className="flex flex-col gap-2 rounded-2xl border border-line bg-white/70 p-3">
       <div className="flex gap-3">
         {info.image ? (
           <Image
@@ -64,10 +64,10 @@ export function CartLineItem({
             alt=""
             width={72}
             height={72}
-            className="size-[72px] shrink-0 rounded-xl border-2 border-ink object-cover"
+            className="size-[72px] shrink-0 rounded-xl border border-line object-cover"
           />
         ) : (
-          <div className="size-[72px] shrink-0 rounded-xl border-2 border-ink bg-butter" aria-hidden="true" />
+          <div className="size-[72px] shrink-0 rounded-xl border border-line bg-page" aria-hidden="true" />
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {info.slug ? (
@@ -81,7 +81,7 @@ export function CartLineItem({
         </div>
       </div>
       {message && (
-        <p role="status" className="rounded-lg border-2 border-ink bg-sun px-2.5 py-1 text-sm font-bold text-ink">
+        <p role="status" className="rounded-lg bg-sun px-2.5 py-1 text-sm font-bold text-ink">
           {message}
         </p>
       )}

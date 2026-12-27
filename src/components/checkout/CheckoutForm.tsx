@@ -34,10 +34,12 @@ const EMPTY: CheckoutFields = {
   state: '',
 }
 
-const card = 'rounded-[18px] border-[3px] border-ink bg-white p-4 shadow-pop-sm'
+const card = 'glass-lite rounded-card p-4 md:p-5'
+/** One block inside the form panel */
+const block = 'min-w-0 py-5 first:pt-0 last:pb-0'
 const cardTitle = 'mb-3 text-xl font-extrabold'
 const smallButton =
-  'rounded-xl border-[3px] border-ink bg-ink px-5 py-3 text-base font-bold text-butter disabled:opacity-60'
+  'min-h-11 rounded-xl border border-field bg-white text-ink font-bold px-5 text-base disabled:opacity-60'
 
 const FIELD_IDS: Record<CheckoutField, string> = {
   name: 'co-name',
@@ -266,11 +268,11 @@ export function CheckoutForm({ turnstile, prepaidDiscount }: Props) {
 
   if (cart.lines.length === 0) {
     return (
-      <div className={`${card} mt-4 flex flex-col items-start gap-4`}>
+      <div className={`${card} mt-4 flex max-w-[640px] flex-col items-start gap-4`}>
         <p className="text-xl font-extrabold">Your cart is empty</p>
         <Link
           href="/shop"
-          className="rounded-2xl border-[3px] border-ink bg-sun px-5 py-3 text-lg font-extrabold text-ink shadow-[4px_4px_0_var(--color-ink)]"
+          className="min-h-12 rounded-2xl bg-accent px-6 py-3.5 text-center text-lg font-bold text-on-accent transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
         >
           Shop all products
         </Link>
@@ -283,225 +285,230 @@ export function CheckoutForm({ turnstile, prepaidDiscount }: Props) {
   const blocked = submitting || loading || unserviceable || !quote || quote.lines.length === 0
 
   return (
-    <form onSubmit={submit} noValidate className="mt-4 flex flex-col gap-4">
-      <fieldset className={card}>
-        <legend className="sr-only">Contact</legend>
-        <h2 className={cardTitle} aria-hidden="true">
-          Contact
-        </h2>
-        <div className="flex flex-col gap-3.5">
-          <TextField id={FIELD_IDS.name} label="Full name" autoComplete="name" value={fields.name} onChange={set('name')} error={errors.name} />
-          <TextField id={FIELD_IDS.phone} label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" value={fields.phone} onChange={set('phone')} error={errors.phone} />
-          <TextField id={FIELD_IDS.email} label="Email (optional)" type="email" inputMode="email" autoComplete="email" value={fields.email} onChange={set('email')} error={errors.email} />
-        </div>
-      </fieldset>
+    <form onSubmit={submit} noValidate className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6">
+      <div className={`${card} flex min-w-0 flex-col divide-y divide-line`}>
+        <fieldset className={block}>
+          <legend className="sr-only">Contact</legend>
+          <h2 className={cardTitle} aria-hidden="true">
+            Contact
+          </h2>
+          <div className="flex flex-col gap-3.5">
+            <TextField id={FIELD_IDS.name} label="Full name" autoComplete="name" value={fields.name} onChange={set('name')} error={errors.name} />
+            <TextField id={FIELD_IDS.phone} label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" value={fields.phone} onChange={set('phone')} error={errors.phone} />
+            <TextField id={FIELD_IDS.email} label="Email (optional)" type="email" inputMode="email" autoComplete="email" value={fields.email} onChange={set('email')} error={errors.email} />
+          </div>
+        </fieldset>
 
-      <fieldset className={card}>
-        <legend className="sr-only">Delivery address</legend>
-        <h2 className={cardTitle} aria-hidden="true">
-          Delivery address
-        </h2>
-        <div className="flex flex-col gap-3.5">
-          <TextField id={FIELD_IDS.line1} label="Address line 1" autoComplete="address-line1" value={fields.line1} onChange={set('line1')} error={errors.line1} />
-          <TextField id={FIELD_IDS.line2} label="Address line 2 (optional)" autoComplete="address-line2" value={fields.line2} onChange={set('line2')} error={errors.line2} />
-          <TextField id={FIELD_IDS.landmark} label="Landmark (optional)" value={fields.landmark} onChange={set('landmark')} error={errors.landmark} />
-          <TextField
-            id={FIELD_IDS.pincode}
-            label="Pincode"
-            inputMode="numeric"
-            autoComplete="postal-code"
-            maxLength={6}
-            value={fields.pincode}
-            onChange={(v) => set('pincode')(v.replace(/\D/g, ''))}
-            error={errors.pincode}
-            note={delivery ? <span className={delivery.serviceable ? '' : 'text-[#b3261e]'}>{delivery.message}</span> : null}
-          />
-          <TextField id={FIELD_IDS.city} label="City" autoComplete="address-level2" value={fields.city} onChange={set('city')} error={errors.city} />
-          <div>
-            <label htmlFor={FIELD_IDS.state} className={labelClass}>
-              State
-            </label>
-            <select
-              id={FIELD_IDS.state}
-              autoComplete="address-level1"
-              value={fields.state}
-              onChange={(e) => set('state')(e.target.value)}
-              aria-invalid={errors.state ? true : undefined}
-              aria-describedby={errors.state ? 'co-state-error' : undefined}
-              className={inputClass}
-            >
-              <option value="">Choose state</option>
-              {INDIAN_STATES.map((s) => (
-                <option key={s.code} value={s.name}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-            {errors.state ? (
-              <p id="co-state-error" className={errorClass}>
-                {errors.state}
+        <fieldset className={block}>
+          <legend className="sr-only">Delivery address</legend>
+          <h2 className={cardTitle} aria-hidden="true">
+            Delivery address
+          </h2>
+          <div className="flex flex-col gap-3.5">
+            <TextField id={FIELD_IDS.line1} label="Address line 1" autoComplete="address-line1" value={fields.line1} onChange={set('line1')} error={errors.line1} />
+            <TextField id={FIELD_IDS.line2} label="Address line 2 (optional)" autoComplete="address-line2" value={fields.line2} onChange={set('line2')} error={errors.line2} />
+            <TextField id={FIELD_IDS.landmark} label="Landmark (optional)" value={fields.landmark} onChange={set('landmark')} error={errors.landmark} />
+            <TextField
+              id={FIELD_IDS.pincode}
+              label="Pincode"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              maxLength={6}
+              value={fields.pincode}
+              onChange={(v) => set('pincode')(v.replace(/\D/g, ''))}
+              error={errors.pincode}
+              note={delivery ? <span className={delivery.serviceable ? '' : 'text-danger'}>{delivery.message}</span> : null}
+            />
+            <TextField id={FIELD_IDS.city} label="City" autoComplete="address-level2" value={fields.city} onChange={set('city')} error={errors.city} />
+            <div>
+              <label htmlFor={FIELD_IDS.state} className={labelClass}>
+                State
+              </label>
+              <select
+                id={FIELD_IDS.state}
+                autoComplete="address-level1"
+                value={fields.state}
+                onChange={(e) => set('state')(e.target.value)}
+                aria-invalid={errors.state ? true : undefined}
+                aria-describedby={errors.state ? 'co-state-error' : undefined}
+                className={inputClass}
+              >
+                <option value="">Choose state</option>
+                {INDIAN_STATES.map((s) => (
+                  <option key={s.code} value={s.name}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+              {errors.state ? (
+                <p id="co-state-error" className={errorClass}>
+                  {errors.state}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </fieldset>
+
+        <section className={block} aria-labelledby="co-code-title">
+          <h2 id="co-code-title" className={cardTitle}>
+            Discount
+          </h2>
+          {codeApplied ? (
+            <div className="flex items-center justify-between gap-3">
+              <p role="status" className="text-lg font-extrabold">
+                {quote.discountCode} applied
               </p>
-            ) : null}
-          </div>
-        </div>
-      </fieldset>
-
-      <section className={card} aria-labelledby="co-code-title">
-        <h2 id="co-code-title" className={cardTitle}>
-          Discount
-        </h2>
-        {codeApplied ? (
-          <div className="flex items-center justify-between gap-3">
-            <p role="status" className="text-lg font-extrabold">
-              {quote.discountCode} applied
-            </p>
-            <button type="button" onClick={removeCode} className={smallButton}>
-              Remove
-            </button>
-          </div>
-        ) : (
-          <>
-            <label htmlFor="co-code" className={labelClass}>
-              Discount code
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="co-code"
-                autoCapitalize="characters"
-                autoComplete="off"
-                value={codeInput}
-                onChange={(e) => setCodeInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault()
-                    applyCode()
-                  }
-                }}
-                aria-describedby={appliedCode && codeMessage ? 'co-code-error' : undefined}
-                className={`${inputClass} flex-1`}
-              />
-              <button type="button" onClick={applyCode} className={smallButton}>
-                Apply
+              <button type="button" onClick={removeCode} className={smallButton}>
+                Remove
               </button>
             </div>
-            {appliedCode && codeMessage ? (
-              <div className="mt-1.5 flex items-start justify-between gap-3">
-                <p id="co-code-error" role="alert" className="text-[15px] font-bold text-[#b3261e]">
-                  {codeMessage}
-                </p>
-                <button type="button" onClick={removeCode} className="text-[15px] font-bold underline">
-                  Remove
+          ) : (
+            <>
+              <label htmlFor="co-code" className={labelClass}>
+                Discount code
+              </label>
+              <div className="flex gap-2">
+                <input
+                  id="co-code"
+                  autoCapitalize="characters"
+                  autoComplete="off"
+                  value={codeInput}
+                  onChange={(e) => setCodeInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      applyCode()
+                    }
+                  }}
+                  aria-describedby={appliedCode && codeMessage ? 'co-code-error' : undefined}
+                  className={`${inputClass} flex-1`}
+                />
+                <button type="button" onClick={applyCode} className={smallButton}>
+                  Apply
                 </button>
               </div>
-            ) : null}
-          </>
-        )}
-      </section>
-
-      <fieldset className={card}>
-        <legend className="sr-only">Payment</legend>
-        <h2 className={cardTitle} aria-hidden="true">
-          Payment
-        </h2>
-        <div className="flex flex-col gap-3">
-          <label
-            className={`flex cursor-pointer items-center gap-3 rounded-xl border-[2.5px] border-ink p-3.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-cobalt ${method === 'prepaid' ? 'bg-butter' : 'bg-white'}`}
-          >
-            <input
-              type="radio"
-              name="paymentMethod"
-              value="prepaid"
-              checked={method === 'prepaid'}
-              onChange={() => setMethod('prepaid')}
-              className="size-5 accent-cobalt"
-            />
-            <span className="flex flex-1 flex-wrap items-center justify-between gap-x-3 text-base font-extrabold">
-              Pay online
-              {prepaidSaving > 0 ? (
-                <span className="rounded-full border-2 border-ink bg-mint px-2.5 py-0.5 text-sm font-bold">
-                  Save {formatINR(prepaidSaving)}
-                </span>
+              {appliedCode && codeMessage ? (
+                <div className="mt-1.5 flex items-start justify-between gap-3">
+                  <p id="co-code-error" role="alert" className="text-[15px] font-bold text-danger">
+                    {codeMessage}
+                  </p>
+                  <button type="button" onClick={removeCode} className="min-h-11 text-[15px] font-bold underline">
+                    Remove
+                  </button>
+                </div>
               ) : null}
-            </span>
-          </label>
-          <label
-            className={`flex items-center gap-3 rounded-xl border-[2.5px] border-ink p-3.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-cobalt ${codOk ? `cursor-pointer ${method === 'cod' ? 'bg-butter' : 'bg-white'}` : 'bg-white text-soft'}`}
-          >
-            <input
-              type="radio"
-              name="paymentMethod"
-              value="cod"
-              checked={method === 'cod'}
-              disabled={!codOk}
-              onChange={() => setMethod('cod')}
-              aria-describedby={!codOk ? 'co-cod-reason' : undefined}
-              className="size-5 accent-cobalt"
-            />
-            <span className="flex-1 text-base font-extrabold">
-              Cash on delivery
-              {quote && !quote.cod.eligible ? (
-                <span id="co-cod-reason" className="block text-[15px] font-bold text-soft">
-                  {quote.cod.reason}
-                </span>
-              ) : null}
-            </span>
-          </label>
-        </div>
-      </fieldset>
+            </>
+          )}
+        </section>
 
-      <OrderSummary
-        quote={quote}
-        loading={loading}
-        failed={failed}
-        onEditCart={() => cart.setOpen(true)}
-        onRetry={() => setRefresh((n) => n + 1)}
-      />
-
-      {/* Honeypot: people never see or reach it, bots fill it */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <input
-          type="text"
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
+        <fieldset className={block}>
+          <legend className="sr-only">Payment</legend>
+          <h2 className={cardTitle} aria-hidden="true">
+            Payment
+          </h2>
+          <div className="flex flex-col gap-3">
+            <label
+              className={`flex cursor-pointer items-center gap-3 rounded-xl border bg-white p-3.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-ink ${method === 'prepaid' ? 'border-accent ring-2 ring-accent' : 'border-field'}`}
+            >
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="prepaid"
+                checked={method === 'prepaid'}
+                onChange={() => setMethod('prepaid')}
+                className="size-5 accent-accent"
+              />
+              <span className="flex flex-1 flex-wrap items-center justify-between gap-x-3 text-base font-extrabold">
+                Pay online
+                {prepaidSaving > 0 ? (
+                  <span className="rounded-full bg-mint px-2.5 py-0.5 text-sm font-bold">
+                    Save {formatINR(prepaidSaving)}
+                  </span>
+                ) : null}
+              </span>
+            </label>
+            <label
+              className={`flex items-center gap-3 rounded-xl border p-3.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-ink ${codOk ? `cursor-pointer bg-white ${method === 'cod' ? 'border-accent ring-2 ring-accent' : 'border-field'}` : 'border-line bg-page text-soft'}`}
+            >
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="cod"
+                checked={method === 'cod'}
+                disabled={!codOk}
+                onChange={() => setMethod('cod')}
+                aria-describedby={!codOk ? 'co-cod-reason' : undefined}
+                className="size-5 accent-accent"
+              />
+              <span className="flex-1 text-base font-extrabold">
+                Cash on delivery
+                {quote && !quote.cod.eligible ? (
+                  <span id="co-cod-reason" className="block text-[15px] font-bold text-soft">
+                    {quote.cod.reason}
+                  </span>
+                ) : null}
+              </span>
+            </label>
+          </div>
+        </fieldset>
       </div>
 
-      {turnstile.mode === 'live' && turnstile.siteKey ? (
-        <TurnstileField
-          ref={turnstileRef}
-          siteKey={turnstile.siteKey}
-          onToken={(t) => {
-            setToken(t)
-            if (t) setSecurityError(false)
-          }}
-          onError={() => {
-            setToken('')
-            setSecurityError(true)
-          }}
+      {/* Scrolls by itself when taller than the screen, so Place order is never stranded below the fold */}
+      <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0 lg:-m-4 lg:max-h-dvh lg:overflow-y-auto lg:p-4">
+        <OrderSummary
+          quote={quote}
+          loading={loading}
+          failed={failed}
+          onEditCart={() => cart.setOpen(true)}
+          onRetry={() => setRefresh((n) => n + 1)}
         />
-      ) : null}
-      {securityError ? (
-        <p role="alert" className="text-[15px] font-bold text-[#b3261e]">
-          We couldn&apos;t load the security check. Please refresh the page.
-        </p>
-      ) : null}
 
-      {formError ? (
-        <p role="alert" className="rounded-xl border-[3px] border-ink bg-white p-3 text-base font-bold text-[#b3261e]">
-          {formError}
-        </p>
-      ) : null}
+        {/* Honeypot: people never see or reach it, bots fill it */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
 
-      <button
-        type="submit"
-        disabled={blocked}
-        className="rounded-2xl border-[3px] border-ink bg-cobalt px-6 py-3.5 text-center text-[19px] font-extrabold text-white shadow-[4px_4px_0_var(--color-ink)] disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {submitting ? 'Placing your order…' : 'Place order'}
-      </button>
+        {turnstile.mode === 'live' && turnstile.siteKey ? (
+          <TurnstileField
+            ref={turnstileRef}
+            siteKey={turnstile.siteKey}
+            onToken={(t) => {
+              setToken(t)
+              if (t) setSecurityError(false)
+            }}
+            onError={() => {
+              setToken('')
+              setSecurityError(true)
+            }}
+          />
+        ) : null}
+        {securityError ? (
+          <p role="alert" className="text-[15px] font-bold text-danger">
+            We couldn&apos;t load the security check. Please refresh the page.
+          </p>
+        ) : null}
+
+        {formError ? (
+          <p role="alert" className="rounded-xl border border-danger bg-white p-3 text-base font-bold text-danger">
+            {formError}
+          </p>
+        ) : null}
+
+        <button
+          type="submit"
+          disabled={blocked}
+          className="min-h-12 rounded-2xl bg-accent px-6 py-3.5 text-center text-lg font-bold text-on-accent transition-transform hover:-translate-y-0.5 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100"
+        >
+          {submitting ? 'Placing your order…' : 'Place order'}
+        </button>
+      </div>
     </form>
   )
 }
