@@ -5,7 +5,7 @@ import type { Product } from '@/payload-types'
 
 export function ProductsGrid({ products }: { products: Product[] }) {
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-[22px]">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />
       ))}

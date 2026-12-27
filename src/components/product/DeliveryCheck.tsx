@@ -48,7 +48,7 @@ export function DeliveryCheck({ weightGrams, codAllowed }: { weightGrams: number
   }
 
   return (
-    <form onSubmit={check} noValidate className="rounded-[18px] border-[3px] border-ink bg-white p-4 shadow-pop-sm">
+    <form onSubmit={check} noValidate className="rounded-2xl border border-line bg-white/70 p-4">
       <label htmlFor="pincode" className="mb-2 block text-[15px] font-bold">
         Pincode
       </label>
@@ -62,17 +62,17 @@ export function DeliveryCheck({ weightGrams, codAllowed }: { weightGrams: number
           placeholder="Enter pincode"
           value={pincode}
           onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-          className="min-w-0 flex-1 rounded-xl border-[2.5px] border-ink bg-butter px-3.5 py-2.5 text-base text-ink placeholder:text-softer"
+          className="min-h-12 min-w-0 flex-1 rounded-xl border border-field bg-white px-3.5 text-base text-ink placeholder:text-softer"
         />
         <button
           type="submit"
           disabled={busy}
-          className="rounded-xl border-[3px] border-ink bg-ink px-5 py-2.5 text-base font-bold text-butter disabled:opacity-60"
+          className="min-h-12 rounded-xl border border-field bg-white px-5 text-base font-bold text-ink transition-transform enabled:active:scale-[0.98] disabled:opacity-60"
         >
           Check
         </button>
       </div>
-      <p role="status" aria-live="polite" className={`mt-2.5 min-h-5 text-[15px] font-bold ${error ? 'text-tomato-deep' : ''}`}>
+      <p role="status" aria-live="polite" className={`mt-2.5 min-h-5 text-[15px] font-bold ${error ? 'text-danger' : ''}`}>
         {error ?? message}
       </p>
     </form>

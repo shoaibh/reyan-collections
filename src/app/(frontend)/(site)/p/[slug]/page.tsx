@@ -3,8 +3,8 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import React from 'react'
 
+import { ProductsGrid } from '@/components/listing/ProductsGrid'
 import { ProductBuyBox, type BuyBoxVariant } from '@/components/product/ProductBuyBox'
-import { ProductCard } from '@/components/product/ProductCard'
 import { RichText } from '@/components/product/RichText'
 import { Sticker } from '@/components/product/Sticker'
 import { showComparison } from '@/lib/commerce/product'
@@ -74,9 +74,9 @@ export default async function ProductPage({ params }: { params: Params }) {
   const header = (
     <div>
       {badge && <Sticker className="mb-3">{badge}</Sticker>}
-      <h1 className="text-[32px] leading-[1.05] font-extrabold tracking-[-0.03em] md:text-[44px]">{product.title}</h1>
+      <h1 className="text-[28px] leading-[1.15] font-extrabold tracking-[-0.03em] break-words md:text-[38px]">{product.title}</h1>
       <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <b className="text-[32px] font-extrabold">{formatINR(product.price)}</b>
+        <b className="text-3xl font-extrabold">{formatINR(product.price)}</b>
         {compare?.price && (
           <span className="text-sm text-softer">
             <s>{formatINR(compare.price)}</s> on{' '}
@@ -96,11 +96,12 @@ export default async function ProductPage({ params }: { params: Params }) {
   )
 
   return (
-    <article className="px-[18px] pt-6 pb-4 md:px-12 md:pt-10">
+    <article className="mx-auto max-w-[1280px] px-4 pt-6 pb-4 md:px-12 md:pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <ProductBuyBox
         productId={product.id}
         title={product.title}
+        price={product.price}
         variants={variants}
         productImages={productImages}
         maxPerOrder={settings.commerce?.maxPerOrder ?? 5}
@@ -110,11 +111,11 @@ export default async function ProductPage({ params }: { params: Params }) {
         header={header}
       />
 
-      <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-12">
-        <div className="flex flex-col gap-6">
+      <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
+        <div className="flex min-w-0 flex-col gap-8">
           {highlights.length > 0 && (
             <section aria-labelledby="highlights-h">
-              <h2 id="highlights-h" className="mb-2 text-2xl font-extrabold tracking-[-0.02em]">
+              <h2 id="highlights-h" className="mb-3 font-display text-xl font-extrabold tracking-[-0.03em]">
                 Highlights
               </h2>
               <ul className="list-disc space-y-1 pl-5 text-base">
@@ -126,7 +127,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           )}
           {hasDescription && (
             <section aria-labelledby="description-h">
-              <h2 id="description-h" className="mb-2 text-2xl font-extrabold tracking-[-0.02em]">
+              <h2 id="description-h" className="mb-3 font-display text-xl font-extrabold tracking-[-0.03em]">
                 About this product
               </h2>
               <RichText data={product.description} />
@@ -134,26 +135,26 @@ export default async function ProductPage({ params }: { params: Params }) {
           )}
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-8">
           {(product.ageGroup || product.bisNumber) && (
-            <ul className="space-y-1 text-base font-bold">
+            <ul className="space-y-1 text-base font-semibold">
               {product.ageGroup && <li>Age group: {product.ageGroup}</li>}
               {product.bisNumber && <li>BIS: {product.bisNumber}</li>}
             </ul>
           )}
           {box && (
             <section aria-labelledby="box-h">
-              <h2 id="box-h" className="mb-2 text-2xl font-extrabold tracking-[-0.02em]">
+              <h2 id="box-h" className="mb-3 font-display text-xl font-extrabold tracking-[-0.03em]">
                 What&apos;s in the box
               </h2>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] border-[3px] border-ink bg-white">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-white bg-white shadow-glass">
                 <Image src={box.src} alt={box.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-contain" />
               </div>
             </section>
           )}
           {links.length > 0 && (
             <section aria-labelledby="also-h">
-              <h2 id="also-h" className="mb-2 text-2xl font-extrabold tracking-[-0.02em]">
+              <h2 id="also-h" className="mb-3 font-display text-xl font-extrabold tracking-[-0.03em]">
                 Also available on
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -163,7 +164,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                     href={l.url}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    className="rounded-full border-[2.5px] border-ink bg-white px-4 py-2 text-[15px] font-bold"
+                    className="inline-flex min-h-11 items-center rounded-full border border-field bg-white px-5 text-[15px] font-bold"
                   >
                     {marketplaceLabel[l.marketplace]}
                   </a>
@@ -175,15 +176,11 @@ export default async function ProductPage({ params }: { params: Params }) {
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-h" className="mt-12">
-          <h2 id="related-h" className="mb-4 text-[30px] font-extrabold tracking-[-0.04em] md:text-[40px]">
+        <section aria-labelledby="related-h" className="mt-14">
+          <h2 id="related-h" className="mb-5 font-display text-2xl font-extrabold tracking-[-0.03em] md:text-3xl">
             You may also like
           </h2>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-[22px]">
-            {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
+          <ProductsGrid products={related} />
         </section>
       )}
     </article>

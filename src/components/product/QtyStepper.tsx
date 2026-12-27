@@ -3,7 +3,7 @@
 import React from 'react'
 
 const btn =
-  'grid size-11 place-items-center rounded-xl border-[3px] border-ink bg-white text-xl leading-none font-extrabold disabled:opacity-40'
+  'grid size-11 place-items-center rounded-xl border border-field bg-white text-xl leading-none font-bold transition-transform enabled:active:scale-[0.98] disabled:opacity-40'
 
 export function QtyStepper({
   value,

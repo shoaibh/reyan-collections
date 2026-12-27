@@ -20,7 +20,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
   const products = await listProducts({ categorySlug: slug })
 
   return (
-    <section className="px-[18px] pt-6 pb-4 md:px-12 md:pt-10">
+    <section className="mx-auto max-w-[1280px] px-4 pt-6 pb-4 md:px-12 md:pt-10">
       <ListingHeader title={category.title} description={category.description} count={products.length} />
       {products.length === 0 ? <p className="font-bold">No products here yet.</p> : <ProductsGrid products={products} />}
     </section>

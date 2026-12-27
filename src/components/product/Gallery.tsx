@@ -10,7 +10,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   const strip = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
-  if (images.length === 0) return <div className="aspect-square rounded-[20px] border-[3px] border-ink bg-butter" />
+  if (images.length === 0) return <div className="aspect-square rounded-card bg-linear-to-b from-white to-base shadow-glass" />
 
   const goTo = (index: number) => {
     const el = strip.current
@@ -19,14 +19,14 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   }
 
   return (
-    <div data-testid="gallery">
+    <div data-testid="gallery" className="min-w-0">
       <div
         ref={strip}
         onScroll={(e) => {
           const el = e.currentTarget
           setActive(Math.round(el.scrollLeft / el.clientWidth))
         }}
-        className="flex snap-x snap-mandatory overflow-x-auto rounded-[20px] border-[3px] border-ink bg-butter shadow-[4px_4px_0_var(--color-ink)] [scrollbar-width:none] md:shadow-pop [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto rounded-card border border-white bg-white shadow-glass [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((image, i) => (
           <div key={image.src} className="relative aspect-square w-full shrink-0 snap-center">
@@ -48,11 +48,11 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             {images.map((image, i) => (
               <span
                 key={image.src}
-                className={`size-2.5 rounded-full border-2 border-ink ${i === active ? 'bg-ink' : 'bg-white'}`}
+                className={`size-2 rounded-full ${i === active ? 'bg-ink' : 'bg-field/50'}`}
               />
             ))}
           </div>
-          <div className="mt-4 hidden gap-3 md:flex">
+          <div className="mt-4 hidden flex-wrap gap-3 md:flex">
             {images.map((image, i) => (
               <button
                 key={image.src}
@@ -60,8 +60,8 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
                 onClick={() => goTo(i)}
                 aria-label={`Show image ${i + 1}`}
                 aria-current={i === active ? 'true' : undefined}
-                className={`relative size-[72px] overflow-hidden rounded-xl border-[3px] border-ink bg-butter ${
-                  i === active ? 'shadow-pop-sm' : 'opacity-70'
+                className={`relative size-[72px] overflow-hidden rounded-xl border bg-white ${
+                  i === active ? 'border-accent ring-1 ring-accent' : 'border-line opacity-70 hover:opacity-100'
                 }`}
               >
                 <Image src={image.thumb} alt="" fill sizes="72px" className="object-cover" />

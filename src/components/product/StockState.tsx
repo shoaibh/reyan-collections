@@ -25,12 +25,10 @@ export function useLiveStock(productId: number, fallback: StockMap): StockMap {
   return live ? { ...fallback, ...live } : fallback
 }
 
+const pill = 'w-fit self-start rounded-full px-3 py-1 text-sm font-bold'
+
 export function StockState({ stock }: { stock: number }) {
-  if (stock <= 0) {
-    return <p className="inline-block rounded-full border-2 border-ink bg-ink px-3 py-1 text-sm font-bold text-butter">Out of stock</p>
-  }
-  if (stock <= 3) {
-    return <p className="inline-block rounded-full border-2 border-ink bg-sun px-3 py-1 text-sm font-bold text-ink">Only {stock} left</p>
-  }
-  return <p className="inline-block rounded-full border-2 border-ink bg-mint px-3 py-1 text-sm font-bold text-ink">In stock</p>
+  if (stock <= 0) return <p className={`${pill} bg-ink text-white`}>Out of stock</p>
+  if (stock <= 3) return <p className={`${pill} bg-sun text-ink`}>Only {stock} left</p>
+  return <p className={`${pill} bg-mint text-ink`}>In stock</p>
 }
