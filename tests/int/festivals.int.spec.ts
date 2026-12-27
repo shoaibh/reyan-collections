@@ -5,12 +5,19 @@ import { describe, it, beforeAll, afterAll, expect, vi } from 'vitest'
 
 import type { Festival, User } from '@/payload-types'
 import { getActiveFestival } from '@/lib/data/festivals'
+import { GET as previewRoute } from '@/app/(frontend)/festival-preview/route'
 
 // The request the data layer sees: no preview cookie and no login unless a test sets them
-const request = vi.hoisted(() => ({ cookie: undefined as string | undefined, headers: {} }))
+const request = vi.hoisted(() => ({
+  cookie: undefined as string | undefined,
+  headers: {},
+  set: [] as unknown[][],
+}))
 vi.mock('next/headers', () => ({
   cookies: async () => ({
     get: () => (request.cookie === undefined ? undefined : { value: request.cookie }),
+    set: (...args: unknown[]) => request.set.push(args),
+    delete: (name: string) => request.set.push([name, null]),
   }),
   headers: async () => new Headers(request.headers),
 }))
@@ -144,5 +151,27 @@ describe('Festivals', () => {
     })
     request.cookie = undefined
     request.headers = {}
+  })
+
+  it('only lets an admin start a preview, and anyone leave it', async () => {
+    const festival = await make({ enabled: false })
+    const open = (query: string, headers: HeadersInit = {}) =>
+      previewRoute(new Request(`http://localhost/festival-preview?${query}`, { headers }))
+    const redirectTo = (path: string) => ({ digest: expect.stringContaining(`;${path};`) })
+    const { token } = await payload.login({ collection: 'users', data: credentials })
+    const asAdmin = { Authorization: `JWT ${token}` }
+    request.set = []
+
+    await expect(open(`id=${festival.id}`)).rejects.toMatchObject(redirectTo('/admin/login'))
+    expect((await open('id=abc', asAdmin)).status).toBe(404)
+    expect((await open('id=999999', asAdmin)).status).toBe(404)
+    expect(request.set).toEqual([])
+
+    await expect(open(`id=${festival.id}`, asAdmin)).rejects.toMatchObject(redirectTo('/'))
+    await expect(open('exit=1')).rejects.toMatchObject(redirectTo('/'))
+    expect(request.set).toEqual([
+      ['festival-preview', String(festival.id), expect.objectContaining({ httpOnly: true })],
+      ['festival-preview', null],
+    ])
   })
 })
