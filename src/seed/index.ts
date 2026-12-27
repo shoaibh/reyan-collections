@@ -20,6 +20,7 @@ export async function wipe(payload: Payload) {
     data: {
       hero: { headline: heroData.headline, productA: null, productB: null },
       favouritesCollection: null,
+      heroSlides: [],
     },
   })
   for (const collection of [
@@ -29,6 +30,7 @@ export async function wipe(payload: Payload) {
     'rate-limits',
     'counters',
     'dev-emails',
+    'festivals',
     'curated', 'products',
     'categories',
     'pages',

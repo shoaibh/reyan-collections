@@ -12,6 +12,7 @@ const MEDIA_TAGS = [
   'products',
   'categories',
   'curated',
+  'festivals',
   'pages',
   'global:homepage',
   'global:navigation',

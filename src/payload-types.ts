@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     categories: Category;
     curated: Curated;
+    festivals: Festival;
     products: Product;
     pages: Page;
     orders: Order;
@@ -91,6 +92,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     curated: CuratedSelect<false> | CuratedSelect<true>;
+    festivals: FestivalsSelect<false> | FestivalsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
@@ -356,6 +358,61 @@ export interface Product {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Dress up the shop for a festival. It turns on and off by itself on the dates you pick.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "festivals".
+ */
+export interface Festival {
+  id: number;
+  /**
+   * For example: Diwali
+   */
+  name: string;
+  /**
+   * One giant word shown behind the products, up to 8 letters.
+   */
+  word?: string | null;
+  /**
+   * Tick to let this show on the shop between its dates.
+   */
+  enabled?: boolean | null;
+  /**
+   * First day it shows (India time).
+   */
+  startDate: string;
+  /**
+   * Last day it shows, including that whole day.
+   */
+  endDate: string;
+  palette: 'diwali' | 'eid' | 'holi' | 'christmas' | 'custom';
+  base?: string | null;
+  glowA?: string | null;
+  glowB?: string | null;
+  accent?: string | null;
+  effect: 'none' | 'sparks' | 'stars' | 'powder' | 'snow';
+  /**
+   * Short message shown first in the top bar.
+   */
+  announcement?: string | null;
+  bannerPhone?: (number | null) | Media;
+  bannerDesktop?: (number | null) | Media;
+  /**
+   * What the banner says, for people who cannot see it.
+   */
+  bannerAlt?: string | null;
+  /**
+   * Where a tap on the banner goes, like /shop
+   */
+  bannerLink?: string | null;
+  /**
+   * These products replace the favourites on the home page.
+   */
+  featured?: (number | null) | Curated;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -723,6 +780,10 @@ export interface PayloadLockedDocument {
         value: number | Curated;
       } | null)
     | ({
+        relationTo: 'festivals';
+        value: number | Festival;
+      } | null)
+    | ({
         relationTo: 'products';
         value: number | Product;
       } | null)
@@ -917,6 +978,31 @@ export interface CuratedSelect<T extends boolean = true> {
   description?: T;
   products?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "festivals_select".
+ */
+export interface FestivalsSelect<T extends boolean = true> {
+  name?: T;
+  word?: T;
+  enabled?: T;
+  startDate?: T;
+  endDate?: T;
+  palette?: T;
+  base?: T;
+  glowA?: T;
+  glowB?: T;
+  accent?: T;
+  effect?: T;
+  announcement?: T;
+  bannerPhone?: T;
+  bannerDesktop?: T;
+  bannerAlt?: T;
+  bannerLink?: T;
+  featured?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1284,6 +1370,29 @@ export interface Homepage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The big sliding products at the top of the home page. Leave empty to show the two hero products below.
+   */
+  heroSlides?:
+    | {
+        product: number | Product;
+        /**
+         * One giant word behind the product, up to 8 letters.
+         */
+        word: string;
+        /**
+         * Optional picture of the product with the background removed (PNG or WebP).
+         */
+        cutout?: (number | null) | Media;
+        /**
+         * Optional, like #eaf0ff. Fill all three colours or none.
+         */
+        base?: string | null;
+        glowA?: string | null;
+        glowB?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   hero: {
     pill?: string | null;
     headline: string;
@@ -1435,6 +1544,17 @@ export interface HomepageSelect<T extends boolean = true> {
     | T
     | {
         text?: T;
+        id?: T;
+      };
+  heroSlides?:
+    | T
+    | {
+        product?: T;
+        word?: T;
+        cutout?: T;
+        base?: T;
+        glowA?: T;
+        glowB?: T;
         id?: T;
       };
   hero?:
