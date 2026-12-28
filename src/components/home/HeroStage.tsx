@@ -140,7 +140,7 @@ export function HeroStage({
             {s.image && (
               <div
                 className={`absolute inset-x-4 bottom-0 grid place-items-center ${
-                  s.image.cutout ? 'top-[calc(var(--word)*0.56)]' : 'top-[calc(var(--word)*0.72)]'
+                  s.image.cutout ? 'top-[calc(var(--word)*0.66+10px)]' : 'top-[calc(var(--word)*0.76)]'
                 }`}
               >
                 {s.image.cutout ? (
@@ -214,8 +214,8 @@ export function HeroStage({
           {/* Keyed, so a tap that began on one product can never land on the next one */}
           <div key={slide.id} className="contents">
             <div className="min-w-0">
-              <Link href={slide.href} className="mb-1.5 line-clamp-2 rounded text-sm leading-snug font-medium">
-                {slide.title}
+              <Link href={slide.href} className="mb-1 flex min-h-11 items-center rounded text-sm leading-snug font-medium">
+                <span className="line-clamp-2">{slide.title}</span>
               </Link>
               {slide.compare ? (
                 <PriceTag price={slide.price} compare={slide.compare.price} marketplace={slide.compare.marketplace} />

@@ -23,7 +23,7 @@ function Headline({ text, highlight }: { text: string; highlight?: string | null
   return (
     <>
       {text.slice(0, at)}
-      <span className="rounded-[0.2em] bg-[color-mix(in_srgb,var(--color-accent)_14%,white)] box-decoration-clone px-[0.14em]">
+      <span className="rounded-[0.2em] bg-[color-mix(in_srgb,var(--color-glow-b)_45%,white)] box-decoration-clone px-[0.14em]">
         {word}
       </span>
       {text.slice(at + word.length)}

@@ -12,7 +12,7 @@ export function WhyDirect({ marketplaces }: { marketplaces: Marketplace[] }) {
     <section aria-labelledby="why-h" className="mx-auto max-w-[1280px] px-4 pt-14 md:px-12 md:pt-20">
       <h2
         id="why-h"
-        className="mb-5 max-w-[760px] font-display text-[28px] leading-[1.1] font-extrabold tracking-[-0.03em] md:mb-8 md:text-[44px]"
+        className="mb-5 font-display text-[28px] leading-[1.1] font-extrabold tracking-[-0.03em] md:mb-8 md:text-[44px]"
       >
         Why buy directly from us?
       </h2>

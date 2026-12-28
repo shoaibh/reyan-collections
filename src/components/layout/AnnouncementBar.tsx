@@ -9,16 +9,12 @@ export async function AnnouncementBar() {
   if (messages.length === 0) return null
 
   return (
-    <div className="flex flex-wrap justify-center gap-x-2 gap-y-0.5 bg-accent px-4 py-2 text-xs font-medium text-on-accent md:gap-x-4 md:text-sm">
+    <div className="flex flex-wrap justify-center gap-x-5 gap-y-0.5 bg-accent px-4 py-2 text-xs font-medium text-on-accent md:gap-x-10 md:text-sm">
       {messages.map((text, i) => (
-        <React.Fragment key={`${i}-${text}`}>
-          {i > 0 && (
-            <span aria-hidden="true">
-              ·
-            </span>
-          )}
-          <span>{text}</span>
-        </React.Fragment>
+        // Three at most on phones, so the first screen keeps its room for the price card
+        <span key={`${i}-${text}`} className={i > 2 ? 'max-md:hidden' : ''}>
+          {text}
+        </span>
       ))}
     </div>
   )

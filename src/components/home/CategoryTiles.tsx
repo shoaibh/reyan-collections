@@ -17,6 +17,10 @@ const columns: Record<number, string> = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-
 
 export function CategoryTiles({ categories }: { categories: Category[] }) {
   if (categories.length === 0) return null
+  // Tall tiles are for the pictures; without any they would be mostly empty
+  const height = categories.some((c) => resolveImage(c.image, 'card', c.title))
+    ? 'min-h-[230px] md:min-h-[320px]'
+    : 'min-h-[120px] md:min-h-[170px]'
   const odd = categories.length % 2 === 1
   return (
     <section aria-labelledby="cats-h" className="mx-auto max-w-[1280px] px-4 pt-14 md:px-12 md:pt-20">
@@ -30,7 +34,7 @@ export function CategoryTiles({ categories }: { categories: Category[] }) {
             <Link
               key={cat.id}
               href={`/c/${cat.slug}`}
-              className={`group flex min-h-[230px] flex-col justify-between overflow-hidden rounded-card border-[1.5px] border-white p-4 text-ink shadow-glass transition-transform hover:-translate-y-1 md:min-h-[320px] md:p-7 ${
+              className={`group flex flex-col justify-between overflow-hidden rounded-card border-[1.5px] border-white p-4 text-ink shadow-glass transition-transform hover:-translate-y-1 md:p-7 ${height} ${
                 tones[cat.tileColor] ?? tones.mint
               } ${odd && i === 0 ? 'max-md:col-span-2' : ''}`}
             >
