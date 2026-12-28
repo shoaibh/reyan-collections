@@ -20,7 +20,7 @@ export function SortSelect({ value }: { value: string }) {
           const qs = next.toString()
           router.push(qs ? `${pathname}?${qs}` : pathname)
         }}
-        className="rounded-full border-[2.5px] border-ink bg-white px-3 py-1.5 text-[13px] font-bold text-ink md:text-[15px]"
+        className="min-h-11 rounded-xl border border-field bg-white px-3 text-base font-semibold text-ink"
       >
         <option value="featured">Featured</option>
         <option value="price-asc">Price: low to high</option>

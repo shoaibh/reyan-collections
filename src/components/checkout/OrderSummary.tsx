@@ -11,10 +11,10 @@ function Row({ id, label, value, strong }: { id: string; label: string; value: s
   return (
     <div
       data-testid={`row-${id}`}
-      className={`flex items-baseline justify-between gap-3 ${strong ? 'border-t-[3px] border-ink pt-3 text-xl font-extrabold' : 'text-base'}`}
+      className={`flex items-baseline justify-between gap-3 ${strong ? 'border-t-2 border-accent pt-3 text-2xl font-extrabold' : 'text-base'}`}
     >
       <dt>{label}</dt>
-      <dd className="font-bold">{value}</dd>
+      <dd className={strong ? 'font-extrabold' : 'font-bold'}>{value}</dd>
     </div>
   )
 }
@@ -34,10 +34,7 @@ export function OrderSummary({
 }) {
   const t = quote?.totals
   return (
-    <section
-      aria-labelledby="co-summary-title"
-      className="rounded-[18px] border-[3px] border-ink bg-white p-4 shadow-pop-sm"
-    >
+    <section aria-labelledby="co-summary-title" className="glass-lite rounded-card p-4 md:p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 id="co-summary-title" className="text-xl font-extrabold">
           Order summary
@@ -45,14 +42,14 @@ export function OrderSummary({
         <button
           type="button"
           onClick={onEditCart}
-          className="rounded-xl border-[2.5px] border-ink bg-sun px-3.5 py-1.5 text-[15px] font-extrabold text-ink"
+          className="min-h-11 rounded-xl border border-field bg-white text-ink font-bold px-4 text-[15px]"
         >
           Edit cart
         </button>
       </div>
 
       {quote && quote.issues.length > 0 ? (
-        <ul className="mt-3 flex flex-col gap-1 rounded-xl border-[2.5px] border-ink bg-butter p-3 text-[15px] font-bold">
+        <ul className="mt-3 flex flex-col gap-1 rounded-xl bg-sun p-3 text-[15px] font-bold">
           {quote.issues.map((issue) => (
             <li key={`${issue.productId}:${issue.variantId}:${issue.message}`}>{issue.message}</li>
           ))}
@@ -61,11 +58,11 @@ export function OrderSummary({
 
       {failed ? (
         <div role="alert" className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[15px] font-bold text-[#b3261e]">We couldn&apos;t update your total.</p>
+          <p className="text-[15px] font-bold text-danger">We couldn&apos;t update your total.</p>
           <button
             type="button"
             onClick={onRetry}
-            className="rounded-xl border-[2.5px] border-ink bg-ink px-3.5 py-1.5 text-[15px] font-bold text-butter"
+            className="min-h-11 rounded-xl border border-field bg-white text-ink font-bold px-4 text-[15px]"
           >
             Try again
           </button>
@@ -73,7 +70,7 @@ export function OrderSummary({
       ) : null}
 
       {quote ? (
-        <ul className="mt-3 flex flex-col gap-2 border-b-[3px] border-ink pb-3">
+        <ul className="mt-3 flex flex-col gap-2 border-b border-line pb-3">
           {quote.lines.map((l) => (
             <li key={`${l.productId}:${l.variantId}`} className="flex items-baseline justify-between gap-3 text-base">
               <span className="min-w-0">

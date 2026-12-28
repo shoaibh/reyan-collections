@@ -12,10 +12,10 @@ const iconBg: Record<IconType, string> = {
   flipkart: 'bg-pink',
   meesho: 'bg-pink',
   instagram: 'bg-pink',
-  link: 'bg-butter',
+  link: 'bg-cobalt',
 }
 
-const stroke = { fill: 'none', stroke: '#1E1B4B', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
 // Simple generic glyphs, deliberately not brand logos
 function Icon({ type }: { type: IconType }) {
@@ -76,12 +76,12 @@ export function LinkButton({
   highlight?: boolean | null
 }) {
   const type = iconType ?? 'link'
-  const className = `relative mb-3.5 flex items-center gap-3 rounded-[18px] border-[3px] border-ink px-4 py-3.5 text-left text-[19px] font-extrabold shadow-[4px_4px_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 ${
-    highlight ? 'bg-cobalt text-white' : 'bg-white text-ink'
+  const className = `mb-3.5 flex min-h-16 items-center gap-3 rounded-card px-4 py-3.5 text-left text-lg font-bold transition-transform hover:-translate-y-0.5 active:scale-[0.98] ${
+    highlight ? 'border-[1.5px] border-accent bg-accent text-on-accent shadow-glass' : 'glass-lite'
   }`
   const inner = (
     <>
-      <span className={`grid size-[38px] flex-none place-items-center rounded-xl border-[2.5px] border-ink ${iconBg[type]}`}>
+      <span className={`grid size-[38px] flex-none place-items-center rounded-xl text-ink ${iconBg[type]}`}>
         <Icon type={type} />
       </span>
       <span>{label}</span>

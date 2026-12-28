@@ -2,12 +2,12 @@ import React from 'react'
 
 import { formatINR } from '@/lib/format'
 
-/** Ticket-shaped tag: "₹1,299 here / ₹1,499 on Amazon". */
+/** "₹1,299 here", with "₹1,499 on Amazon" struck through under it. */
 export function PriceTag({
   price,
   compare,
   marketplace = 'Amazon',
-  className = 'relative',
+  className = '',
 }: {
   price: number
   compare: number
@@ -15,13 +15,11 @@ export function PriceTag({
   className?: string
 }) {
   return (
-    <div
-      data-testid="price-tag"
-      className={`w-fit -rotate-[4deg] rounded-xl border-[3px] border-ink bg-sun py-[9px] pr-[13px] pl-6 text-[17px] leading-[1.15] font-extrabold text-ink shadow-[4px_4px_0_var(--color-ink)] before:absolute before:top-1/2 before:left-[9px] before:size-[9px] before:-translate-y-1/2 before:rounded-full before:border-[2.5px] before:border-ink before:bg-butter before:content-[''] md:py-3 md:pr-[18px] md:pl-7 md:text-[22px] md:shadow-pop ${className}`}
-    >
-      <span>{formatINR(price)} here</span>
-      <br />
-      <s className="text-[11.5px] font-medium opacity-75 md:text-sm">
+    <div data-testid="price-tag" className={className}>
+      <span className="block text-2xl leading-tight font-extrabold md:text-[28px]">
+        {formatINR(price)} <small className="text-sm font-semibold">here</small>
+      </span>
+      <s className="text-[13px] text-soft">
         {formatINR(compare)} on {marketplace}
       </s>
     </div>

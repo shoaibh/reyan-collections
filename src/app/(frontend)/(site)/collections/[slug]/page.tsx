@@ -21,7 +21,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
   const products = (curated.products ?? []).filter((p): p is Product => typeof p === 'object')
 
   return (
-    <section className="px-[18px] pt-6 pb-4 md:px-12 md:pt-10">
+    <section className="mx-auto max-w-[1280px] px-4 pt-6 pb-4 md:px-12 md:pt-10">
       <ListingHeader title={curated.title} description={curated.description} count={products.length} />
       {products.length === 0 ? <p className="font-bold">No products here yet.</p> : <ProductsGrid products={products} />}
     </section>

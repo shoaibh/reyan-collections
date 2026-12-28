@@ -13,9 +13,9 @@ type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
 
 export const metadata: Metadata = { title: 'Your order', robots: { index: false, follow: false } }
 
-const card = 'rounded-[18px] border-[3px] border-ink bg-white p-4 shadow-pop-sm'
+const card = 'glass-lite rounded-card p-4 md:p-5'
 const linkBtn =
-  'rounded-2xl border-[3px] border-ink bg-sun px-6 py-3.5 text-center text-[19px] font-extrabold text-ink shadow-[4px_4px_0_var(--color-ink)]'
+  'min-h-12 rounded-2xl border border-field bg-white text-ink font-bold px-6 py-3.5 text-center text-lg transition-transform hover:-translate-y-0.5 active:scale-[0.98]'
 
 export default async function OrderPage({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
   const { orderNumber } = await params
@@ -37,9 +37,9 @@ export default async function OrderPage({ params, searchParams }: { params: Para
   ]
 
   return (
-    <section className="mx-auto flex max-w-[640px] flex-col gap-4 px-[18px] py-6 md:py-10">
-      <div className="rounded-3xl border-[3px] border-ink bg-butter p-5 shadow-[5px_5px_0_var(--color-ink)]">
-        <h1 className="text-3xl font-extrabold md:text-4xl">{order.heading}</h1>
+    <section className="mx-auto flex max-w-[640px] flex-col gap-4 px-4 py-6 md:py-10">
+      <div className="glass-lite rounded-card p-5">
+        <h1 className="text-2xl font-display font-extrabold tracking-[-0.03em] break-words md:text-3xl">{order.heading}</h1>
         {order.message ? <p className="mt-2 text-[17px]">{order.message}</p> : null}
         <p className="mt-2 text-[17px] font-bold">Order {order.orderNumber}</p>
         <p className="mt-2 text-[15px] text-soft">
@@ -63,14 +63,14 @@ export default async function OrderPage({ params, searchParams }: { params: Para
             </li>
           ))}
         </ul>
-        <dl className="mt-3 flex flex-col gap-1 border-t-2 border-ink pt-3 text-[16px]">
+        <dl className="mt-3 flex flex-col gap-1 border-t border-line pt-3 text-[16px]">
           {rows.map((r) => (
             <div key={r.label} className="flex justify-between">
               <dt>{r.label}</dt>
               <dd>{r.value}</dd>
             </div>
           ))}
-          <div className="flex justify-between text-lg font-extrabold">
+          <div className="flex justify-between text-xl font-extrabold">
             <dt>Total</dt>
             <dd>{formatINR(totals.total)}</dd>
           </div>

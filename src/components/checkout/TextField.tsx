@@ -1,8 +1,8 @@
 import React from 'react'
 
 export const inputClass =
-  'w-full min-w-0 rounded-xl border-[2.5px] border-ink bg-butter px-3.5 py-3 text-base text-ink placeholder:text-softer'
-export const errorClass = 'mt-1.5 text-[15px] font-bold text-[#b3261e]'
+  'w-full min-w-0 rounded-xl border border-field bg-white px-3.5 py-3 text-base text-ink placeholder:text-softer aria-invalid:border-danger'
+export const errorClass = 'mt-1.5 text-[15px] font-bold text-danger'
 export const labelClass = 'mb-1.5 block text-[15px] font-bold'
 
 type Props = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'id' | 'onChange' | 'value'> & {

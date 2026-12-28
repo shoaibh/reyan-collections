@@ -60,16 +60,16 @@ export function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Cart"
-        className="relative flex h-full w-full flex-col overflow-y-auto border-l-[3px] border-ink bg-butter shadow-[-6px_0_0_var(--color-ink)] md:w-[440px]"
+        className="relative flex h-full w-full scroll-pb-44 flex-col overflow-y-auto bg-page shadow-lift md:w-[440px] md:rounded-l-card"
       >
-        <div className="flex items-center justify-between border-b-[3px] border-ink px-5 py-3.5">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
           <h2 className="text-2xl font-extrabold">Your cart</h2>
           <button
             ref={closeButton}
             type="button"
             aria-label="Close cart"
             onClick={() => setOpen(false)}
-            className="grid size-11 place-items-center rounded-xl border-[3px] border-ink bg-white text-xl leading-none font-extrabold"
+            className="grid size-11 place-items-center rounded-full border border-field bg-white text-xl leading-none font-bold"
           >
             ×
           </button>

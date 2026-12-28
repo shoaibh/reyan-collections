@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import React from 'react'
 import { CartProvider } from '@/components/cart/CartProvider'
 import { getStoreSettings } from '@/lib/data/globals'
-import { bricolage } from '@/lib/fonts'
+import { outfit, syne } from '@/lib/fonts'
 import { BRAND, DEFAULT_OG_IMAGE, siteUrl } from '@/lib/seo'
 import './globals.css'
 
@@ -18,7 +18,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const settings = await getStoreSettings()
 
   return (
-    <html lang="en" className={bricolage.variable}>
+    <html lang="en" className={`${outfit.variable} ${syne.variable}`}>
       <body>
         <CartProvider maxPerOrder={settings.commerce?.maxPerOrder ?? 5}>{children}</CartProvider>
       </body>

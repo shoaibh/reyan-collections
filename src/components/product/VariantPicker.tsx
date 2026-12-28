@@ -31,13 +31,9 @@ export function VariantPicker({
               aria-pressed={isSelected}
               onClick={() => onSelect(v.id)}
               style={v.swatch ? { backgroundColor: v.swatch } : undefined}
-              className={`grid size-11 place-items-center rounded-full text-[11px] font-extrabold text-ink ${
+              className={`grid size-11 place-items-center rounded-full border border-field text-[11px] font-bold text-ink ${
                 v.swatch ? '' : 'bg-white'
-              } ${
-                isSelected
-                  ? 'border-[4px] border-ink shadow-[3px_3px_0_var(--color-ink)]'
-                  : 'border-2 border-ink'
-              }`}
+              } ${isSelected ? 'ring-2 ring-ink ring-offset-[3px] ring-offset-white' : ''}`}
             >
               {v.swatch ? null : v.name.slice(0, 2)}
             </button>

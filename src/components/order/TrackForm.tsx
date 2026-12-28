@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react'
 
-const input =
-  'w-full rounded-xl border-[2.5px] border-ink bg-butter px-3.5 py-2.5 text-base text-ink placeholder:text-softer'
+import { inputClass, labelClass } from '@/components/checkout/TextField'
 
 export function TrackForm() {
   const [orderNumber, setOrderNumber] = useState('')
@@ -38,10 +37,10 @@ export function TrackForm() {
     <form
       onSubmit={submit}
       noValidate
-      className="flex flex-col gap-4 rounded-[18px] border-[3px] border-ink bg-white p-4 shadow-pop-sm"
+      className="flex flex-col gap-4 glass-lite rounded-card p-4 md:p-5"
     >
       <div>
-        <label htmlFor="orderNumber" className="mb-2 block text-[15px] font-bold">
+        <label htmlFor="orderNumber" className={labelClass}>
           Order number
         </label>
         <input
@@ -52,11 +51,11 @@ export function TrackForm() {
           placeholder="RC1001"
           value={orderNumber}
           onChange={(e) => setOrderNumber(e.target.value)}
-          className={input}
+          className={inputClass}
         />
       </div>
       <div>
-        <label htmlFor="phone" className="mb-2 block text-[15px] font-bold">
+        <label htmlFor="phone" className={labelClass}>
           Mobile number
         </label>
         <input
@@ -68,17 +67,17 @@ export function TrackForm() {
           placeholder="98765 43210"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className={input}
+          className={inputClass}
         />
       </div>
       <button
         type="submit"
         disabled={busy}
-        className="rounded-2xl border-[3px] border-ink bg-cobalt px-6 py-3.5 text-center text-[19px] font-extrabold text-white shadow-[4px_4px_0_var(--color-ink)] disabled:opacity-60"
+        className="min-h-12 rounded-2xl bg-accent px-6 py-3.5 text-center text-lg font-bold text-on-accent transition-transform hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100"
       >
         Find my order
       </button>
-      <p role="alert" className="min-h-5 text-[15px] font-bold text-tomato-deep">
+      <p role="alert" className="min-h-5 text-[15px] font-bold text-danger">
         {error}
       </p>
     </form>

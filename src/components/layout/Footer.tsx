@@ -11,7 +11,7 @@ const policyLinks = [
   { href: '/contact', label: 'Contact' },
 ]
 
-const linkClass = 'rounded underline-offset-4 hover:underline'
+const linkClass = 'inline-flex min-h-11 items-center rounded underline-offset-4 hover:underline'
 
 export async function Footer() {
   const settings = await getStoreSettings()
@@ -32,51 +32,53 @@ export async function Footer() {
   ].filter((l): l is { href: string; label: string } => Boolean(l.href?.trim()))
 
   return (
-    <footer className="mt-10 flex flex-col justify-between gap-3 border-t border-butter/20 bg-ink px-[18px] pt-6 pb-10 text-[12.5px] leading-relaxed text-butter/85 md:flex-row md:px-12 md:pt-7 md:pb-9 md:text-sm">
-      <div className="flex items-center gap-4">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/logo-circle.jpg"
-          alt=""
-          width={84}
-          height={84}
-          className="size-16 flex-none rounded-full border-[3px] border-butter md:size-[84px]"
-        />
-        <div>
-          <b className="text-butter">{business?.name || 'Reyan Collections'}</b>
-          <br />
-          Daily finds • Home • Toys
-          {business?.gstin?.trim() && (
-            <>
-              <br />
-              GSTIN: {business.gstin}
-            </>
-          )}
-          {address && (
-            <>
-              <br />
-              {address}
-            </>
-          )}
+    <footer className="mt-16 bg-ink text-sm leading-relaxed text-white/80 md:mt-24">
+      <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 px-4 pt-10 pb-24 md:flex-row md:px-12 md:py-14">
+        <div className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logo-circle.jpg"
+            alt=""
+            width={84}
+            height={84}
+            className="size-16 flex-none rounded-full"
+          />
+          <div>
+            <b className="text-white">{business?.name || 'Reyan Collections'}</b>
+            <br />
+            Daily finds • Home • Toys
+            {business?.gstin?.trim() && (
+              <>
+                <br />
+                GSTIN: {business.gstin}
+              </>
+            )}
+            {address && (
+              <>
+                <br />
+                {address}
+              </>
+            )}
+          </div>
         </div>
-      </div>
-      <div className="md:text-right">
-        <nav aria-label="Policies" className="flex flex-wrap gap-x-3 gap-y-1 md:justify-end">
-          {policyLinks.map((l) => (
-            <Link key={l.href} href={l.href} className={linkClass}>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        {external.length > 0 && (
-          <nav aria-label="Social and marketplaces" className="mt-1 flex flex-wrap gap-x-3 gap-y-1 md:justify-end">
-            {external.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+        <div className="md:text-right">
+          <nav aria-label="Policies" className="flex flex-wrap gap-x-5 md:justify-end">
+            {policyLinks.map((l) => (
+              <Link key={l.href} href={l.href} className={linkClass}>
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
-        )}
+          {external.length > 0 && (
+            <nav aria-label="Social and marketplaces" className="flex flex-wrap gap-x-5 md:justify-end">
+              {external.map((l) => (
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
       </div>
     </footer>
   )

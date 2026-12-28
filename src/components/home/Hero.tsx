@@ -1,12 +1,14 @@
-import Image from 'next/image'
 import React from 'react'
 
-import { PriceTag } from '@/components/product/PriceTag'
-import { Sticker } from '@/components/product/Sticker'
+import { FestivalEffect } from '@/components/theme/FestivalEffect'
 import { Button } from '@/components/ui/Button'
-import { showComparison } from '@/lib/commerce/product'
+import { quickAddVariant, showComparison } from '@/lib/commerce/product'
+import type { ActiveFestival } from '@/lib/data/festivals'
 import { resolveImage } from '@/lib/media'
+import { heroColours } from '@/lib/theme'
 import type { Homepage, Product, StoreSetting } from '@/payload-types'
+
+import { HeroStage, type HeroSlide } from './HeroStage'
 
 const marketplaceLabel = { amazon: 'Amazon', flipkart: 'Flipkart', meesho: 'Meesho' } as const
 
@@ -21,7 +23,7 @@ function Headline({ text, highlight }: { text: string; highlight?: string | null
   return (
     <>
       {text.slice(0, at)}
-      <span className="inline-block -rotate-3 rounded-[0.18em] border-[3px] border-ink bg-mint px-[0.16em] text-ink">
+      <span className="rounded-[0.2em] bg-[color-mix(in_srgb,var(--color-glow-b)_45%,white)] box-decoration-clone px-[0.14em]">
         {word}
       </span>
       {text.slice(at + word.length)}
@@ -32,124 +34,115 @@ function Headline({ text, highlight }: { text: string; highlight?: string | null
 /** A homepage global saved without its hero group renders the same as one with no products picked. */
 const EMPTY_HERO = { headline: '' } as Homepage['hero']
 
+function buildSlides(homepage: Homepage, hero: Homepage['hero'], festival: ActiveFestival | null): HeroSlide[] {
+  const rows = homepage.heroSlides?.length
+    ? homepage.heroSlides
+    : [
+        { product: hero.productA, override: hero.imageOverrideA },
+        { product: hero.productB, override: hero.imageOverrideB },
+      ]
+
+  return rows.flatMap((row, i) => {
+    const product = publishedProduct(row.product)
+    if (!product) return []
+    // The stored hero size is cropped square, so a cutout uses the uncropped original
+    const cutout =
+      'cutout' in row && row.cutout && typeof row.cutout === 'object'
+        ? resolveImage({ ...row.cutout, sizes: undefined }, 'hero', product.title)
+        : null
+    const image =
+      cutout ??
+      ('override' in row ? resolveImage(row.override, 'hero', product.title) : null) ??
+      resolveImage(product.images?.[0], 'hero', product.title)
+    const compare = showComparison(product) ? product.compareAt : null
+
+    return [
+      {
+        id: `${i}-${product.id}`,
+        productId: product.id,
+        title: product.title,
+        href: `/p/${product.slug}`,
+        price: product.price,
+        compare: compare?.price
+          ? {
+              price: compare.price,
+              marketplace: compare.marketplace ? marketplaceLabel[compare.marketplace] : 'Amazon',
+            }
+          : null,
+        word: festival?.festival.word?.trim() || ('word' in row ? row.word.trim() : '') || null,
+        image: image && { ...image, cutout: Boolean(cutout) },
+        colours: festival?.colours ?? heroColours('base' in row ? row : null, i),
+        quickAdd: quickAddVariant(product),
+        linkLabel: product.variants.some((v) => v.stock > 0) ? 'Choose colour' : 'View',
+      },
+    ]
+  })
+}
+
 export function Hero({
-  hero: heroProp,
+  homepage,
+  festival,
   ratings,
 }: {
-  hero: Homepage['hero'] | undefined
+  homepage: Homepage
+  festival: ActiveFestival | null
   ratings: NonNullable<StoreSetting['social']>['ratings']
 }) {
-  const hero = heroProp ?? EMPTY_HERO
-  const productA = publishedProduct(hero.productA)
-  const productB = publishedProduct(hero.productB)
-  const imageA =
-    resolveImage(hero.imageOverrideA, 'hero', productA?.title ?? '') ??
-    (productA ? resolveImage(productA.images?.[0], 'hero', productA.title) : null)
-  const imageB =
-    resolveImage(hero.imageOverrideB, 'hero', productB?.title ?? '') ??
-    (productB ? resolveImage(productB.images?.[0], 'hero', productB.title) : null)
-  const compareA = productA && showComparison(productA) ? productA.compareAt : null
+  const hero = homepage.hero ?? EMPTY_HERO
+  const slides = buildSlides(homepage, hero, festival)
 
   const rated = (['amazon', 'flipkart', 'meesho'] as const).flatMap((m) => {
     const value = ratings?.[m]
     return typeof value === 'number' && value > 0 ? [{ label: marketplaceLabel[m], value }] : []
   })
 
-  const showVisual = Boolean(productA)
-
   return (
-    <section
-      className={`px-[18px] pt-2.5 pb-6 md:px-12 md:pt-[30px] md:pb-[60px] ${
-        showVisual ? 'md:grid md:grid-cols-[1.05fr_1fr] md:items-center md:gap-10' : ''
-      }`}
-    >
-      <div>
-        {hero.pill && (
-          <span className="inline-block -rotate-2 rounded-full border-[2.5px] border-ink bg-white px-[13px] py-1.5 text-[12.5px] font-bold shadow-pop-sm md:px-4 md:py-[7px] md:text-sm">
-            ✦ {hero.pill}
-          </span>
-        )}
-        <h1 className="mt-4 mb-3 text-[43px] leading-[0.98] font-extrabold tracking-[-0.045em] md:mt-[22px] md:mb-[18px] md:text-[76px]">
-          <Headline text={hero.headline} highlight={hero.highlightWord} />
-        </h1>
-        {hero.subtext && (
-          <p className="mb-5 max-w-[520px] text-[15.5px] leading-normal text-soft md:mb-7 md:text-[19px]">
-            {hero.subtext}
-          </p>
-        )}
-        <div className="mb-4 flex flex-col gap-3 md:mb-[22px] md:flex-row md:gap-3.5">
-          {hero.ctaPrimary?.label && hero.ctaPrimary.link && (
-            <Button href={hero.ctaPrimary.link} variant="blue">
-              {hero.ctaPrimary.label}
-            </Button>
-          )}
-          {hero.ctaSecondary?.label && hero.ctaSecondary.link && (
-            <Button href={hero.ctaSecondary.link} variant="white">
-              {hero.ctaSecondary.label}
-            </Button>
-          )}
-        </div>
-        {rated.length > 0 && (
-          <p className="text-[13px] text-soft md:text-[15px]">
-            <span aria-hidden="true" className="tracking-[2px] text-tomato-deep">
-              ★
-            </span>{' '}
-            {rated.map((r, i) => (
-              <React.Fragment key={r.label}>
-                {i > 0 && ' · '}
-                <b>{r.value}</b> on {r.label}
-              </React.Fragment>
-            ))}
-          </p>
-        )}
-      </div>
-
-      {showVisual && (
-        <div data-testid="hero-visual" className="relative mt-2 h-[330px] md:mt-0 md:h-[520px]">
-          <div
-            aria-hidden="true"
-            className="absolute top-5 right-0 size-[270px] rounded-[42%_58%_63%_37%/41%_44%_56%_59%] bg-tomato md:top-[30px] md:right-[30px] md:size-[430px]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute bottom-1.5 left-1 size-20 rounded-full border-[3px] border-ink bg-sun md:bottom-[30px] md:left-0 md:size-[140px]"
-          />
-          {imageA && (
-            <div className="absolute top-9 right-[22px] size-[220px] rotate-3 overflow-hidden rounded-[20px] border-[3px] border-ink bg-white shadow-[6px_6px_0_var(--color-ink)] md:top-[50px] md:right-[70px] md:size-[350px] md:rounded-[26px] md:shadow-pop-lg">
-              <Image
-                src={imageA.src}
-                alt={imageA.alt}
-                fill
-                preload
-                sizes="(min-width: 768px) 350px, 220px"
-                className="object-cover"
-              />
-            </div>
-          )}
-          {imageB && (
-            <div className="absolute top-[150px] left-3.5 h-[150px] w-[118px] -rotate-6 overflow-hidden rounded-[20px] border-[3px] border-ink bg-white shadow-[6px_6px_0_var(--color-ink)] md:top-[230px] md:left-10 md:h-60 md:w-[190px] md:rounded-[26px] md:shadow-pop-lg">
-              <Image
-                src={imageB.src}
-                alt={imageB.alt}
-                fill
-                sizes="(min-width: 768px) 190px, 118px"
-                className="object-cover"
-              />
-            </div>
-          )}
-          {hero.stickerText && (
-            <Sticker className="absolute top-4 right-1.5 z-[3] md:top-7 md:right-10">{hero.stickerText}</Sticker>
-          )}
-          {productA && compareA?.price && (
-            <PriceTag
-              price={productA.price}
-              compare={compareA.price}
-              marketplace={compareA.marketplace ? marketplaceLabel[compareA.marketplace] : 'Amazon'}
-              className="absolute right-1 bottom-1.5 z-[3] md:right-5 md:bottom-[30px]"
-            />
-          )}
-        </div>
+    <>
+      {slides.length > 0 && (
+        <HeroStage slides={slides} sticker={hero.stickerText}>
+          {festival && <FestivalEffect effect={festival.effect} colours={festival.colours} />}
+        </HeroStage>
       )}
-    </section>
+      <section className="mx-auto max-w-[1280px] px-4 py-10 md:grid md:grid-cols-[1.25fr_1fr] md:items-end md:gap-14 md:px-12 md:py-16">
+        <div>
+          {hero.pill && (
+            <span className="mb-4 inline-block rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold md:text-sm">
+              {hero.pill}
+            </span>
+          )}
+          <h1 className="font-display text-[32px] leading-[1.08] font-extrabold tracking-[-0.03em] md:text-[54px]">
+            <Headline text={hero.headline} highlight={hero.highlightWord} />
+          </h1>
+        </div>
+        <div className="mt-4 md:mt-0">
+          {hero.subtext && (
+            <p className="mb-5 max-w-[520px] text-base leading-relaxed text-soft md:text-lg">{hero.subtext}</p>
+          )}
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {hero.ctaPrimary?.label && hero.ctaPrimary.link && (
+              <Button href={hero.ctaPrimary.link} variant="blue">
+                {hero.ctaPrimary.label}
+              </Button>
+            )}
+            {hero.ctaSecondary?.label && hero.ctaSecondary.link && (
+              <Button href={hero.ctaSecondary.link} variant="white">
+                {hero.ctaSecondary.label}
+              </Button>
+            )}
+          </div>
+          {rated.length > 0 && (
+            <p className="mt-4 text-sm text-soft">
+              <span aria-hidden="true">★</span>{' '}
+              {rated.map((r, i) => (
+                <React.Fragment key={r.label}>
+                  {i > 0 && ' · '}
+                  <b>{r.value}</b> on {r.label}
+                </React.Fragment>
+              ))}
+            </p>
+          )}
+        </div>
+      </section>
+    </>
   )
 }
