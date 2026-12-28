@@ -53,6 +53,12 @@ test('Instagram visitor browses and fills a cart', async ({ page }) => {
   // Hero
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Fun for little hands.')
   await expect(page.getByRole('heading', { level: 1 }).getByText('Joy', { exact: true })).toBeVisible()
+  // Choosing a slide also stops the slides from moving on
+  const karaokeSlide = page.getByRole('button', { name: 'Show Karaoke speaker with 2 wireless mics' })
+  await expect(async () => {
+    await karaokeSlide.click()
+    await expect(page.getByRole('button', { name: 'Play slides' })).toBeVisible({ timeout: 1000 })
+  }).toPass()
   const tag = page.getByTestId('price-tag')
   await expect(tag.getByText('₹1,299 here')).toBeVisible()
   await expect(tag.getByText('₹1,499 on Amazon')).toBeVisible()
@@ -224,7 +230,9 @@ test('hero without a featured product still renders', async ({ page, request }) 
 
   const current = await request.get('/api/globals/homepage?depth=0&draft=false', { headers })
   expect(current.ok()).toBeTruthy()
-  const originalProductA = ((await current.json()) as { hero: { productA: number | null } }).hero.productA
+  const { productA: originalProductA, productB: originalProductB } = (
+    (await current.json()) as { hero: { productA: number | null; productB: number | null } }
+  ).hero
   expect(originalProductA).not.toBeNull()
 
   const originalOverride = ((await current.json()) as { hero: { imageOverrideA: number | null } }).hero
@@ -232,16 +240,16 @@ test('hero without a featured product still renders', async ({ page, request }) 
   const media = await request.get('/api/media?limit=1&depth=0', { headers })
   const mediaId = ((await media.json()) as { docs: { id: number }[] }).docs[0].id
 
-  const setHero = async (productA: number | null, imageOverrideA: number | null) => {
+  const setHero = async (productA: number | null, productB: number | null, imageOverrideA: number | null) => {
     const res = await request.post('/api/globals/homepage', {
       headers,
-      data: { hero: { productA, imageOverrideA }, _status: 'published' },
+      data: { hero: { productA, productB, imageOverrideA }, _status: 'published' },
     })
     expect(res.ok()).toBeTruthy()
   }
 
   try {
-    await setHero(null, mediaId)
+    await setHero(null, null, mediaId)
     // Cache revalidation runs in an afterChange hook; retry until the page reflects the change
     await expect(async () => {
       await page.goto('/')
@@ -251,7 +259,7 @@ test('hero without a featured product still renders', async ({ page, request }) 
     await expect(page.getByTestId('hero-visual')).toHaveCount(0)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Fun for little hands.')
   } finally {
-    await setHero(originalProductA, originalOverride)
+    await setHero(originalProductA, originalProductB, originalOverride)
   }
 
   // The restore reaches the storefront too: the price tag is back

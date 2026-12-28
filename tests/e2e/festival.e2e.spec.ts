@@ -83,7 +83,8 @@ test('owner previews a festival, turns it on, shoppers buy from it, and it ends 
     // Buying straight from the first screen
     const drawer = shop.getByRole('dialog', { name: 'Cart' })
     await expect(async () => {
-      await stage.getByRole('button', { name: 'Add to cart' }).click()
+      await stage.getByRole('button', { name: 'Show Karaoke speaker with 2 wireless mics' }).click({ timeout: 1000 })
+      await stage.getByRole('button', { name: 'Add to cart' }).click({ timeout: 1000 })
       await expect(drawer).toBeVisible({ timeout: 1000 })
     }).toPass()
     await expect(drawer.getByText('Karaoke speaker with 2 wireless mics')).toBeVisible()
