@@ -15,16 +15,19 @@ export function ProductGrid({
 }) {
   if (products.length === 0) return null
   return (
-    <section aria-labelledby="fav-h" className="px-[18px] pt-10 md:px-12 md:pt-16">
-      <div className="mb-4 flex items-end justify-between md:mb-6">
-        <h2 id="fav-h" className="mr-3 text-[30px] font-extrabold tracking-[-0.04em] md:text-[46px]">
+    <section aria-labelledby="fav-h" className="mx-auto max-w-[1280px] px-4 pt-14 md:px-12 md:pt-20">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 md:mb-8">
+        <h2 id="fav-h" className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.03em] md:text-[40px]">
           {title}
         </h2>
-        <Link href="/shop" className="shrink-0 whitespace-nowrap border-b-[3px] border-tomato text-[13px] font-bold md:text-base">
+        <Link
+          href="/shop"
+          className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold whitespace-nowrap underline underline-offset-4 md:text-base"
+        >
           See all {total} →
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-[22px]">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {products.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}

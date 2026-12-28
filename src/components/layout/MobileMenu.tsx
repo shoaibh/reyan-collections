@@ -26,20 +26,20 @@ export function MobileMenu({ links }: { links: NavLink[] }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="flex size-[38px] items-center justify-center rounded-full border-[2.5px] border-ink bg-white text-ink"
+        className="flex size-11 items-center justify-center rounded-full bg-white text-ink shadow-glass"
       >
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-          <path d={open ? 'M3 3l12 12M15 3L3 15' : 'M2 4h14M2 9h14M2 14h14'} stroke="#1E1B4B" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          <path d={open ? 'M3 3l12 12M15 3L3 15' : 'M2 4h14M2 9h14M2 14h14'} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" fill="none" />
         </svg>
       </button>
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full z-30 border-y-[2.5px] border-ink bg-butter px-[18px] py-4 shadow-pop"
+        className="absolute inset-x-4 top-full z-30 rounded-card bg-white p-4 text-ink shadow-lift"
       >
         <nav aria-label="Main" className="flex flex-col gap-1 text-lg font-semibold">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-2 py-2.5">
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-2 py-2.5 hover:bg-page">
               {l.label}
             </Link>
           ))}
@@ -51,9 +51,9 @@ export function MobileMenu({ links }: { links: NavLink[] }) {
             name="q"
             placeholder="Search…"
             aria-label="Search products"
-            className="min-w-0 flex-1 rounded-full border-[2.5px] border-ink bg-white px-4 py-2.5 text-sm text-ink placeholder:text-softer"
+            className="min-w-0 flex-1 rounded-xl border border-field bg-white px-4 py-2.5 text-base text-ink placeholder:text-softer"
           />
-          <button type="submit" className="rounded-full border-[2.5px] border-ink bg-sun px-4 text-sm font-bold">
+          <button type="submit" className="min-h-12 rounded-2xl bg-accent px-5 font-bold text-on-accent">
             Search
           </button>
         </form>

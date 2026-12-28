@@ -5,52 +5,53 @@ import React from 'react'
 import { resolveImage } from '@/lib/media'
 import type { Category } from '@/payload-types'
 
-// White text only on cobalt/tomato, and only at >= 18.66px bold (the h3). Never white on mint/sun/pink.
-const tones: Record<Category['tileColor'], { bg: string; text: string; onDark: boolean }> = {
-  cobalt: { bg: 'bg-cobalt', text: 'text-white', onDark: true },
-  tomato: { bg: 'bg-tomato', text: 'text-white', onDark: true },
-  mint: { bg: 'bg-mint', text: 'text-ink', onDark: false },
-  sun: { bg: 'bg-sun', text: 'text-ink', onDark: false },
-  pink: { bg: 'bg-pink', text: 'text-ink', onDark: false },
+const tones: Record<Category['tileColor'], string> = {
+  cobalt: 'bg-cobalt',
+  tomato: 'bg-tomato',
+  mint: 'bg-mint',
+  sun: 'bg-sun',
+  pink: 'bg-pink',
 }
+
+const columns: Record<number, string> = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-2', 4: 'md:grid-cols-4' }
 
 export function CategoryTiles({ categories }: { categories: Category[] }) {
   if (categories.length === 0) return null
+  const odd = categories.length % 2 === 1
   return (
-    <section aria-labelledby="cats-h" className="px-[18px] pt-10 md:px-12 md:pt-16">
-      <h2 id="cats-h" className="mb-4 text-[30px] font-extrabold tracking-[-0.04em] md:mb-6 md:text-[46px]">
+    <section aria-labelledby="cats-h" className="mx-auto max-w-[1280px] px-4 pt-14 md:px-12 md:pt-20">
+      <h2 id="cats-h" className="mb-5 font-display text-[26px] leading-tight font-extrabold tracking-[-0.03em] md:mb-8 md:text-[40px]">
         Shop by what you need
       </h2>
-      <div className="grid grid-cols-2 gap-3 md:gap-[26px]">
-        {categories.map((cat) => {
-          const tone = tones[cat.tileColor] ?? tones.mint
-          const image = resolveImage(cat.image, 'thumb', cat.title)
+      <div className={`grid grid-cols-2 gap-3 md:gap-5 ${columns[categories.length] ?? 'md:grid-cols-3'}`}>
+        {categories.map((cat, i) => {
+          const image = resolveImage(cat.image, 'card', cat.title)
           return (
             <Link
               key={cat.id}
               href={`/c/${cat.slug}`}
-              className={`flex flex-col rounded-[20px] border-[3px] border-ink p-3.5 shadow-[4px_4px_0_var(--color-ink)] md:min-h-[220px] md:flex-row-reverse md:items-center md:justify-between md:rounded-[28px] md:px-8 md:py-7 md:shadow-[6px_6px_0_var(--color-ink)] ${tone.bg} ${tone.text}`}
+              className={`group flex min-h-[230px] flex-col justify-between overflow-hidden rounded-card border-[1.5px] border-white p-4 text-ink shadow-glass transition-transform hover:-translate-y-1 md:min-h-[320px] md:p-7 ${
+                tones[cat.tileColor] ?? tones.mint
+              } ${odd && i === 0 ? 'max-md:col-span-2' : ''}`}
             >
+              <div>
+                <h3 className="text-xl leading-tight font-extrabold tracking-[-0.02em] break-words md:text-[30px]">
+                  {cat.title}
+                </h3>
+                {cat.description && <p className="mt-1.5 text-sm leading-snug md:text-base">{cat.description}</p>}
+                <span className="mt-2 block text-sm font-bold md:mt-3 md:text-base">Explore →</span>
+              </div>
               {image && (
-                <div className="relative mb-2.5 size-[84px] flex-none overflow-hidden rounded-full border-[3px] border-ink bg-white md:mb-0 md:size-[170px]">
-                  <Image src={image.src} alt={image.alt} fill sizes="170px" className="object-cover" />
+                <div className="relative -mr-8 -mb-8 size-32 flex-none self-end overflow-hidden rounded-[28px] bg-white transition-transform duration-300 group-hover:scale-105 md:-mr-10 md:-mb-12 md:size-52">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 768px) 208px, 128px"
+                    className="object-cover"
+                  />
                 </div>
               )}
-              <div>
-                <h3 className="mb-1.5 text-[21px] font-extrabold tracking-[-0.04em] md:text-[42px]">{cat.title}</h3>
-                {cat.description && (
-                  <p
-                    className={`mb-3 text-xs leading-snug md:mb-[18px] md:text-base ${
-                      tone.onDark ? 'inline-block rounded-md bg-butter px-1.5 py-0.5 text-ink' : ''
-                    }`}
-                  >
-                    {cat.description}
-                  </p>
-                )}
-                <span className="block w-fit rounded-full border-[2.5px] border-ink bg-white px-[11px] py-[5px] text-xs font-bold text-ink md:px-4 md:py-2 md:text-[15px]">
-                  Explore →
-                </span>
-              </div>
             </Link>
           )
         })}
