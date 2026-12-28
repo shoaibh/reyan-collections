@@ -20,7 +20,7 @@
     "test:smoke": "bash scripts/test-smoke.sh",
     "test:unit": "vitest run tests/unit --config ./vitest.config.mts --passWithNoTests",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
-    "db:reset:test": "dropdb --if-exists ${TEST_DB_NAME:-reyan_test} && createdb ${TEST_DB_NAME:-reyan_test}"
+    "db:reset:test": "tsx scripts/reset-test-db.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.92.0",
