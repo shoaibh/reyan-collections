@@ -2,10 +2,8 @@ import { APIError } from 'payload'
 import type { CollectionConfig, ImageSize } from 'payload'
 
 import { isAdmin } from '../access/isAdmin'
+import { MEDIA_MIME_TYPES, mediaFileProblem } from '../lib/mediaFile'
 import { revalidate } from '../lib/revalidate'
-
-const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp']
 
 // Every storefront tag whose cached data can embed a media doc (image src/alt)
 const MEDIA_TAGS = [
@@ -29,6 +27,7 @@ const size = (name: string, width: number, height?: number): ImageSize => ({
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  admin: { components: { edit: { SaveButton: '/admin/media/MediaSaveButton' } } },
   access: {
     read: () => true,
     create: isAdmin,
@@ -53,14 +52,8 @@ export const Media: CollectionConfig = {
         if (operation !== 'create' && operation !== 'update') return
         const file = req.file
         if (!file) return
-        const ext = file.name?.split('.').pop()?.toLowerCase() ?? ''
-        const mimeOk = !file.mimetype || ALLOWED_MIME_TYPES.includes(file.mimetype)
-        if (!mimeOk || !ALLOWED_EXTENSIONS.includes(ext)) {
-          throw new APIError(
-            'Upload JPG, PNG or WebP images (iPhone HEIC photos must be converted first)',
-            400,
-          )
-        }
+        const problem = mediaFileProblem(file.name, file.mimetype)
+        if (problem) throw new APIError(problem, 400)
       },
     ],
   },
@@ -72,7 +65,7 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    mimeTypes: ALLOWED_MIME_TYPES,
+    mimeTypes: MEDIA_MIME_TYPES,
     focalPoint: true,
     imageSizes: [
       size('thumb', 400, 400),
