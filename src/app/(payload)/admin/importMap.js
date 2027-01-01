@@ -27,6 +27,7 @@ import { default as default_07eaf1d5745ea58d191ef5762e282db9 } from '../../../ad
 import { default as default_e2609525d3cb4faff6e05c9e8878dd7a } from '../../../admin/brand/Logo'
 import { default as default_c1182decc0bd19cd67006733d2b54321 } from '../../../admin/today/TodayView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -58,5 +59,6 @@ export const importMap = {
   "/admin/brand/Icon#default": default_07eaf1d5745ea58d191ef5762e282db9,
   "/admin/brand/Logo#default": default_e2609525d3cb4faff6e05c9e8878dd7a,
   "/admin/today/TodayView#default": default_c1182decc0bd19cd67006733d2b54321,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

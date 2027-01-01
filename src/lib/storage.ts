@@ -11,15 +11,18 @@ export function r2FileUrl(publicUrl: string, prefix: string | undefined, filenam
 }
 
 export function storagePlugins(env: Env = process.env): Plugin[] {
-  if (env.MEDIA_STORAGE !== 'r2') return []
+  const enabled = env.MEDIA_STORAGE === 'r2'
 
   const missing = R2_KEYS.filter((name) => !env[name])
-  if (missing.length) throw new Error(`MEDIA_STORAGE=r2 needs ${missing.join(', ')}`)
+  if (enabled && missing.length) throw new Error(`MEDIA_STORAGE=r2 needs ${missing.join(', ')}`)
 
   const publicUrl = env.R2_PUBLIC_URL as string
 
   return [
     s3Storage({
+      enabled,
+      // Keeps the media table the same with local storage, which is what migrations are generated with
+      alwaysInsertFields: true,
       // Product photos are public, so they are served straight from the bucket's domain, not through the app
       collections: {
         media: {
