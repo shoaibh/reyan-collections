@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
+import type { Config } from 'payload'
+
+import { Media } from '@/collections/Media'
 import { r2FileUrl, storagePlugins } from '@/lib/storage'
+import type { Env } from '@/lib/env'
 
 const r2 = {
   MEDIA_STORAGE: 'r2',
@@ -11,10 +15,34 @@ const r2 = {
   R2_PUBLIC_URL: 'https://media.reyancollection.in',
 }
 
+async function mediaWith(env: Env) {
+  let config = { collections: [Media] } as Config
+  for (const plugin of storagePlugins(env)) config = await plugin(config)
+  return config.collections![0]
+}
+
+const columns = (media: typeof Media) =>
+  media.fields.map((field) => ({
+    name: 'name' in field ? field.name : undefined,
+    type: field.type,
+    defaultValue: 'defaultValue' in field ? field.defaultValue : undefined,
+  }))
+
 describe('storagePlugins', () => {
-  it('returns no plugins for local storage', () => {
-    expect(storagePlugins({})).toEqual([])
-    expect(storagePlugins({ MEDIA_STORAGE: 'local' })).toEqual([])
+  // Migrations are generated with local storage and run against R2, so both must describe the same table
+  it('gives the media table the same columns for local storage and R2', async () => {
+    const local = await mediaWith({ MEDIA_STORAGE: 'local' })
+    const live = await mediaWith(r2)
+
+    expect(columns(live).map((column) => column.name)).toEqual(
+      expect.arrayContaining(['prefix', '_objectKey']),
+    )
+    expect(columns(local)).toEqual(columns(live))
+  })
+
+  it('keeps files on disk for local storage and off disk for R2', async () => {
+    expect((await mediaWith({ MEDIA_STORAGE: 'local' })).upload).toEqual(Media.upload)
+    expect((await mediaWith(r2)).upload).toMatchObject({ disableLocalStorage: true })
   })
 
   it('throws naming every missing R2 variable', () => {
